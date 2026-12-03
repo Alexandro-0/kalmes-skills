@@ -4,6 +4,10 @@ description: Read, create, edit, run, version, and integrate Kalmes Extra Code f
 ---
 # Develop Kalmes Code
 
+## Development entry
+
+For new code, extensions, fixes and resumed plugin development, first read and apply `$kalmes-build-software` -> Development entry assessment, unless already completed for this task. Then implement the selected focused or feature scope here; do not return to the entry recursively. Source-only read requests use the read workflow directly. Read the relevant code/API, HTML or scheduler references before editing, not only this entrypoint.
+
 ## Mandatory operation boundary
 
 Use this skill's documented Kalmes APIs for live application operations. Never bypass them through Docker/Compose commands or APIs, container shells, SSH, mounted runtime files, or direct database access, including for reads, diagnosis, verification, release or rollback. API errors, missing capabilities and reused sessions do not relax this rule. Stop the blocked operation and report the limitation instead of switching to infrastructure access. Read the shared operation boundary in `$kalmes-connect` -> `references/operation-boundary.md` for local-work and installation scope; it also applies when invoking another skill or delegating work.
@@ -82,7 +86,7 @@ When the user asks only to read Kalmes source:
 7. Preserve the documented `invoke` contract, validation and explicit authorization when editing. Implement and test them for new or changed operations. Never rely on menu visibility or an internal tool's injected identity.
 8. Keep credentials and environment secrets in the protected Kalmes environment facility, not source. The fixed HTML routing key defined above is supplied through the HTML metadata/write contract and must not be copied into static HTML.
 9. For local edits, check syntax and exercise the changed behavior locally. For an authorized live edit, save, read back the source, and verify the affected runtime behavior in non-production. Never run Initial merely to syntax-check it.
-10. Select tests by what changed. For an import-path fix, verify the module-level setup and import order and exercise the affected import. For input changes test malformed input, for access changes test allowed and denied roles, and for side effects or dependencies test failure and safe repeat. Use the applicable release matrix for deployments.
+10. Select tests by what changed. For an import-path fix, verify the module-level setup and import order and exercise the affected import. For input changes test malformed input, for access changes test allowed and denied roles, and for side effects or dependencies test failure and safe repeat. For deployments, read `$kalmes-test-release` and its `references/test-release.md`, then apply the relevant acceptance matrix. Local-only changes use the selected local checks without implying deployment validation.
 11. Preserve the prior version and document rollback. Register user-facing HTML with `$kalmes-configure-ui`.
 
 When registering HTML, pass the exact filename stem as the embedded page's `name_key` and preview module name, preserving case: `FeatureHtml.py` -> `FeatureHtml`. Use that same key in both language packs and as the final segment of `override_path`: `/<name_key>` or `<verified deployment prefix>/<name_key>`. Preserve case in the route; do not generate a separate slug. The current plugin exporter compares `name_key` to the code filename without `.py`; independently choosing a camelCase page key can silently omit its settings from exports. Verify this mapping after registration, not just that the page loads.
@@ -102,6 +106,8 @@ For a new plugin-scoped FAP feature:
 ## Completion
 
 For work tied to a knowledge project, use `$kalmes-project-context` to read its effective requirement and relevant resources before editing. After validation, update affected API/page/schedule/schema resources with source locations, dependencies and evidence, then append a handoff tied to the actual requirement version and run UUID. Keep source in its existing source store; do not copy credentials or full source files into project knowledge. Missing support does not block independently authorized local work.
+
+For each selected acceptance item, report verified with the check and observed result, not applicable with a reason, or not verified with its blocker and next check. Identify local-only results separately from live verification.
 
 Report plugin code, filenames, types, runtime routes, collection/module dependencies, job IDs, tests, versions, and rollback without including source secrets or the HTML shared key. Require immediate password replacement and session revocation only if password fallback was used.
 

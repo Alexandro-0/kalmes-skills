@@ -77,6 +77,10 @@ Select the applicable rows for the feature and its dependencies. Reuse results f
 | Branding | name/logo appear on sign-in, shell, title, and favicon | invalid file and rollback restore prior brand |
 | Recovery | restore prior source/config | verify no orphan menu/page/job remains |
 
+### Acceptance evidence
+
+Keep a compact record for selected checks: requirement/behavior, applicable contract or reference, changed revision and target, check and observed result, status, and remaining action. Use `verified`, `not applicable` (with reason), or `not verified` (with blocker). Do not invent remote results from local syntax checks. A focused fix needs only its affected checks; a multi-surface feature needs the relevant matrix rows above. Carry this record into the final response and the project handoff when available.
+
 ## 5. Example blueprint
 
 For an equipment-maintenance feature:

@@ -33,7 +33,9 @@ kalmes-build-software
     └── kalmes-test-release
 ```
 
-An AI agent can select the appropriate Skill for a task and load detailed instructions only when needed.
+All Kalmes plugin development starts with `kalmes-build-software`, including extensions, fixes and resumed work. It selects a focused or multi-surface workflow and loads only the applicable specialist instructions. Standalone reads, module invocation, pack operations and skill maintenance keep their focused entry points.
+
+Before relying on automatic selection, verify the skills appear in the host's available-skill list and confirm the loaded source path/revision. Cloning or editing this repository does not install or refresh a user's skills. If necessary, explicitly invoke `$kalmes-build-software` with its accessible `SKILL.md` path. Teams should point their project `AGENTS.md` to that entry. Report selected skills and checks before editing, then evidence and any unverified items at completion.
 
 This allows Kalmes-related knowledge to remain:
 
@@ -58,7 +60,7 @@ This allows Kalmes-related knowledge to remain:
 
 | Skill                                              | Purpose                                                                                                                                                         |
 | -------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`kalmes-build-software`](./kalmes-build-software) | Build complete Kalmes features by coordinating data structures, APIs, HTML, UI configuration, permissions, testing, packaging, release, and rollback workflows. |
+| [`kalmes-build-software`](./kalmes-build-software) | Common entry for new, extended, fixed and resumed Kalmes plugins; selects focused or multi-surface implementation and acceptance workflows. |
 | [`kalmes-project-context`](./kalmes-project-context) | Maintain project requirements, effective designs, API/page/schedule/role/schema inventories, and cross-session handoffs. |
 
 ## Connection & API

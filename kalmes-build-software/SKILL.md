@@ -1,6 +1,6 @@
 ---
 name: kalmes-build-software
-description: Build complete plugin-scoped software features inside an existing Kalmes system by coordinating authentication, FAP collection definitions, data, Python APIs, single-file HTML pages, jobs, modules, files, email, branding, menus, translations, roles, testing, packaging, and rollback. Use when a user asks Codex outside Kalmes to implement an end-to-end Kalmes application, FAP workflow, dashboard, integration, plugin, web feature, or MES extension rather than one isolated change.
+description: Start here for Kalmes plugin development, including new features, extensions, bug fixes, and resumed work. Classify scope, then coordinate the relevant coding, data, UI, access, testing and packaging skills. Excludes standalone read-only queries, existing-module invocation, pack inspection/import, and skill maintenance.
 ---
 
 # Build Kalmes Software
@@ -9,7 +9,17 @@ description: Build complete plugin-scoped software features inside an existing K
 
 Use this skill's documented Kalmes APIs for live application operations. Never bypass them through Docker/Compose commands or APIs, container shells, SSH, mounted runtime files, or direct database access, including for reads, diagnosis, verification, release or rollback. API errors, missing capabilities and reused sessions do not relax this rule. Stop the blocked operation and report the limitation instead of switching to infrastructure access. Read the shared operation boundary in `$kalmes-connect` -> `references/operation-boundary.md` for local-work and installation scope; it also applies when invoking another skill or delegating work.
 
-For an isolated API, page, query or configuration change, use its focused skill directly. For a feature spanning multiple surfaces, perform only the applicable steps below and pass the target, session, resolved identifiers and verification results between skills.
+For all Kalmes plugin development, apply the entry assessment below before implementation. Direct invocation of a focused development skill also uses this assessment once; do not loop between skills. Standalone reads, existing-module invocation, pack-only operations and skill maintenance retain their focused entry points.
+
+## Development entry assessment
+
+1. Resolve the skill source actually available in this session. Record its path and available revision once; a source checkout is not proof of installation or loading. If a required skill is unavailable, report the missing instruction source and continue only independent work whose contracts are known. Do not claim compliance with unread instructions.
+2. Map the requested behavior to affected code, data, pages, roles, jobs and packaging. A request phrased as a page edit can still require API or data changes. Read effective project requirements and the recent handoff with `$kalmes-project-context` before implementation when a recorded project is in scope.
+3. Choose a **focused change** when the affected behavior and dependencies are bounded: read the relevant specialist skill and references, edit, and validate that behavior. Local-only work requires no live credentials, deployment, full release suite or package export. Choose a **feature change** when multiple surfaces or contracts change: use the applicable workflow steps below. Reassess if scope grows.
+4. Before editing, give a short scope note naming the selected skills, applicable contracts and checks. This is a work update, not an extra approval gate. Reuse known inputs and authorizations.
+5. Before each specialist phase, actually read its `SKILL.md` and the applicable linked references; mentioning its name does not load it. Pass the target/session, plugin and resource IDs, requirement version, task run UUID, changed revision and prior verification results. Reuse already-read unchanged instructions within the task.
+
+Read [references/workflow.md](references/workflow.md) for feature design and the evidence record. Use `$kalmes-develop-code` for implementation, `$kalmes-configure-ui` for page/menu registration, `$kalmes-manage-access` for changed permissions, and `$kalmes-test-release` plus its `references/test-release.md` for deployment acceptance. Read `$kalmes-transfer-plugin` before requested packaging/import; do not turn a local edit into a deployment.
 
 ## Mandatory connection gate
 
@@ -25,7 +35,7 @@ Only when password fallback is used, tell the user before starting that they mus
 
 ## Workflow
 
-1. Confirm the URL, API key or fallback account/password, target environment, requested behavior, roles, and acceptance criteria. Establish a stable ASCII plugin code; preserve the user's existing plugin code when continuing prior work.
+1. Confirm requested behavior, roles, and acceptance criteria from available context. For live work only, resolve the target URL/environment and reuse or establish an authorized session. Establish a stable ASCII plugin code; preserve the user's existing plugin code when continuing prior work.
 2. Use `$kalmes-connect` when a new authenticated session is needed.
 3. Map the acceptance criteria to affected surfaces first. Inventory only those resources and their dependencies. Reuse verified identifiers and definitions within the task. Refresh mutable state before a write if it may have changed.
 4. Design the feature using [references/workflow.md](references/workflow.md). For portable HTML/API features, default to shared installation with explicit `flat=true` and plugin-prefixed code/helper filenames; use versioned installation only for a documented requirement with verified routing. Follow `$kalmes-transfer-plugin` -> `references/deployment-routing.md` before implementation. Carry the folder and routing decisions through development, page registration and release. Identify reversible and destructive changes.
@@ -53,6 +63,8 @@ When a knowledge project is in scope, use `$kalmes-project-context` before imple
 - Do not promise arbitrary software capabilities. Stay within Kalmes extension surfaces unless the user separately authorizes repository or infrastructure changes.
 
 ## Definition of done
+
+For each selected acceptance item, report `verified` with concrete evidence, `not applicable` with a reason, or `not verified` with the blocker and next check. Evidence identifies the changed revision, target (or local-only scope), relevant role and observed result. A checklist or skill-read claim is not test evidence. Distinguish implementation complete from deployment/runtime verification complete. Do not report full completion while applicable acceptance items remain unverified.
 
 Require all applicable items: verified plugin code and FAP definitions, persisted data, validated API, working HTML/page, verified system name/logo branding, registered menu, two language packs, enforced roles, file handling, scheduled behavior, negative tests, version/backup, inspected portable plugin pack when requested, release evidence, rollback steps, and credential-rotation reminder.
 
