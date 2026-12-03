@@ -325,7 +325,7 @@ def inspect_archive(path, max_members, max_bytes, expected_pages=()):
 
         if meta.get("flat") is True:
             report["warnings"].append(
-                "flat=true installs into the shared extraCode directory"
+                "flat=true installs into the shared extraCode directory; review same-name collisions and back up affected files before import"
             )
         if initial_files:
             report["warnings"].append(

@@ -71,7 +71,7 @@ class DeploymentRoutingTests(unittest.TestCase):
         self.assertTrue(result['valid'])
         self.assertEqual(result['deployment_mode'], 'shared')
         self.assertEqual(result['expected_install_folder'], '.')
-        self.assertEqual(result['warnings'], ['flat=true installs into the shared extraCode directory'])
+        self.assertEqual(result['warnings'], ['flat=true installs into the shared extraCode directory; review same-name collisions and back up affected files before import'])
 
     def test_flat_with_stale_folder_warns(self):
         result = self.inspect(flat=True, query='?plugin=demo1.1.0')

@@ -25,7 +25,7 @@ Creating, uploading, or running Extra Code is remote code execution. Inspect cur
 
 Consult [references/code-api.md](references/code-api.md) for the relevant source lifecycle or runtime contract when using those endpoints.
 
-For portable plugins or folder/routing changes, read `$kalmes-transfer-plugin` -> `references/deployment-routing.md`. Resolve HTML and API locations explicitly, pass only the required verified folder selector, and keep cross-folder dependencies distinct. Development source location and destination package layout can differ.
+Use `flat=true` as the standard release layout for new plugins, with plugin-prefixed filenames for every entry point and helper. For portable plugins or folder/routing changes, read `$kalmes-transfer-plugin` -> `references/deployment-routing.md`. Resolve HTML and API locations explicitly, pass only the required verified folder selector, and keep cross-folder dependencies distinct. Development source location and destination package layout can differ.
 
 ## Required Python API import path
 
@@ -38,7 +38,9 @@ sys.path.append('./extraCode')
 
 Before saving a new or edited API, verify that the setup is present and uncommented. Add it if missing and reuse existing setup to avoid duplicates.
 
-This setup affects Python imports; it does not select the HTML/API module for the HTTP loader or imply `flat=true`. Runtime folder selection and packaging must follow the deployment routing contract.
+An independently loaded HTML or Initial entry point that imports shared Extra Code must also establish this path before sibling imports. Do not rely on an API having run first.
+
+This setup affects Python imports; it does not select the HTML/API module for the HTTP loader or set the manifest `flat` value. Runtime folder selection and packaging must follow the deployment routing contract.
 
 ## Mandatory HTML shared secret
 

@@ -45,7 +45,7 @@ Minimum shape:
       "example": "https://service.example.invalid"
     }
   ],
-  "flat": false,
+  "flat": true,
   "expose": false,
   "fap_ds": ["FAP_DEFINITION_ID"]
 }
@@ -83,7 +83,7 @@ Typical metadata:
 {
   "plugin_name": "inventory-tools",
   "version": "1.2.0",
-  "flat": false,
+  "flat": true,
   "expose": false,
   "menu_access": [],
   "env": [
@@ -106,7 +106,8 @@ Typical metadata:
 ```
 
 - `plugin_name` and `version` form the default install folder under `extraCode`.
-- `flat=true` installs files directly in shared `extraCode` and increases collision risk.
+- `flat=true` is the standard release setting and installs files directly in shared `extraCode`. Use plugin-prefixed filenames and inspect same-name collisions. The tar wrapper directory is packaging structure, not the installation folder.
+- `flat=false` is an exception for a documented versioned-layout requirement with verified routing; it is not the default recommendation.
 - `expose=false` marks imported code as not exposed; a missing value currently behaves as exposed.
 - `env` contains names and examples, not exported live values. New target ENV records use the example as their initial value; existing values are normally preserved.
 - `files` drives Extra Code metadata upsert. Each declared file must exist under `files/`.

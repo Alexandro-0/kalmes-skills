@@ -12,7 +12,15 @@ Use this contract when creating a portable plugin, changing its installation mod
 | Application API request | Omit `plugin` when the API is also shared | Select the installed API folder with `plugin=<folder>` |
 | Upgrade concern | Same-name files can be overwritten | Existing page registrations and callers must select the intended new folder |
 
-Prefer versioned directories for portable releases, subject to verified target support. Use shared-directory installation for a verified compatibility requirement or an explicitly chosen shared layout with reviewed collisions. Changing `flat` alone does not update existing callers or prove either mode works.
+Use explicit `flat=true` as the standard for new portable releases. Reserve `flat=false` for a documented requirement such as side-by-side code versions and verify the complete destination routing contract. Inspect existing versioned packs as supplied; do not silently convert their layout. Changing `flat` alone does not update existing callers or prove either mode works.
+
+For shared-directory releases:
+
+- Prefix every code filename, including helper modules, with a stable plugin-specific name (for example, `ManufacturingCrmIdentity.py`). Match imports to those names.
+- Each independently loaded entry point that imports sibling Extra Code must establish the shared import path before those imports; do not depend on another API having run first.
+- Inspect same-name collisions and back up affected source, metadata and page settings before upgrades. Flat upgrades overwrite files in place and do not remove obsolete modules.
+- Verify the new code is actually used by an already-running process; Python module caches can retain old helpers. Use supported deployment mechanisms for refresh and report a missing capability rather than bypassing APIs.
+- Test first page load in a fresh non-production process as well as upgrades, including HTML-to-API calls. Fresh-process setup must remain within authorized environment operations.
 
 Distinguish these identifiers:
 
