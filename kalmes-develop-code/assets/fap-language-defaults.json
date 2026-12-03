@@ -1,0 +1,112 @@
+[
+  {
+    "key": "breadcrumb1",
+    "name": "資料維護",
+    "name2": "DataManagement"
+  },
+  {
+    "key": "breadcrumb2",
+    "name": "資料流",
+    "name2": "Data"
+  },
+  {
+    "key": "breadcrumb3",
+    "name": "報工作業",
+    "name2": "Checkpoint"
+  },
+  {
+    "key": "startDate",
+    "name": "開始日期",
+    "name2": "Filter Start"
+  },
+  {
+    "key": "endDate",
+    "name": "結束日期",
+    "name2": "Filter End"
+  },
+  {
+    "key": "add",
+    "name": "新增",
+    "name2": "Add"
+  },
+  {
+    "key": "create",
+    "name": "新增",
+    "name2": "Create"
+  },
+  {
+    "key": "actions",
+    "name": "操作",
+    "name2": "Actions"
+  },
+  {
+    "key": "cancel",
+    "name": "取消",
+    "name2": "Cancel"
+  },
+  {
+    "key": "confirm",
+    "name": "確認",
+    "name2": "Confirm"
+  },
+  {
+    "key": "edit",
+    "name": "編輯",
+    "name2": "Edit"
+  },
+  {
+    "key": "remove",
+    "name": "刪除",
+    "name2": "Remove"
+  },
+  {
+    "key": "removeConfirm",
+    "name": "確定刪除此項目?",
+    "name2": "Remove this data ?"
+  },
+  {
+    "key": "createData",
+    "name": "編輯資料",
+    "name2": "Edit Data"
+  },
+  {
+    "key": "createWorkflow",
+    "name": "編輯工作流",
+    "name2": "Edit Workflow"
+  },
+  {
+    "key": "createProcedure",
+    "name": "編輯工序",
+    "name2": "Edit Procedure"
+  },
+  {
+    "key": "createdAt",
+    "name": "建立日期",
+    "name2": "Created Date"
+  },
+  {
+    "key": "workingHours",
+    "name": "工作時數",
+    "name2": "Working Hours"
+  },
+  {
+    "key": "history",
+    "name": "資料追溯",
+    "name2": "History"
+  },
+  {
+    "key": "situationRoom",
+    "name": "戰情中心",
+    "name2": "Dashboard"
+  },
+  {
+    "key": "analytics",
+    "name": "數據分析",
+    "name2": "Data Analytics"
+  },
+  {
+    "key": "kalmesAccount",
+    "name": "帳號",
+    "name2": "Account"
+  }
+]

@@ -7,7 +7,7 @@ Use `{BASE}` for the configured API root and a Bearer JWT for protected calls.
 ```text
 GET   extracode/codeuploader?visibility=v
 POST  extracode/codeuploader                         multipart file
-PATCH extracode/codeuploader/<id>                    metadata/visibility
+PATCH extracode/codeuploader/<id>                    metadata/visibility, including hashTag
 POST  extraCode/code                                 create from template
 GET   extraCode/live/<filename>?plugin=<folder>      read source
 POST  extraCode/upload/<filename>?manual=1           save/update source
@@ -18,13 +18,15 @@ POST  extracode/run/<filename>
 
 `POST extraCode/code` requires JWT and a `pro` or `premium` license.
 
+For plugin development, `hashTag` is required by the skill even where optional in the server schema. Resolve the canonical tag once per plugin and reuse it throughout the session. The `inventory_tools` value below is an example, not a literal tag for other applications. Preserve an existing tag's spelling and any additional tags.
+
 Typical body for non-HTML types:
 
 ```json
 {
   "name": "FeatureApi.py",
   "type": "API",
-  "hashTag": "OPTIONAL_TAG"
+  "hashTag": "inventory_tools"
 }
 ```
 
@@ -35,9 +37,21 @@ For `Html`, the fixed 16-character shared secret is mandatory:
   "name": "FeatureHtml.py",
   "type": "Html",
   "random_secrete": "aigencodeskalmes",
-  "hashTag": "OPTIONAL_TAG"
+  "hashTag": "inventory_tools"
 }
 ```
+
+After creating or uploading source, read `extracode/codeuploader?visibility=v`, resolve the exact metadata ID by filename and folder, and verify its `hashTag`. If source upload did not persist the tag, use the metadata endpoint rather than assuming arbitrary source-upload fields are accepted:
+
+```http
+PATCH {BASE}extracode/codeuploader/<EXACT_METADATA_ID>
+Authorization: Bearer <JWT>
+Content-Type: application/json
+
+{"hashTag": "inventory_tools"}
+```
+
+The example assumes a single tag. When existing additional tags are present, preserve them in the payload. Read metadata back after PATCH; never change visibility or unrelated fields to set a tag. Read-only inspection does not authorize this mutation.
 
 Supported template types are `API`, `Html`, `Initial`, and `Others`. Source read/write has additional license constraints in current backend behavior. Treat HTTP 403 as a license or authorization boundary, not a reason to seek a bypass.
 
@@ -77,6 +91,10 @@ Content-Type: application/json
 ```
 
 After the write, read the source/metadata back and verify that the HTML item still uses `aigencodeskalmes`.
+
+## Quick prototype generation
+
+For a basic collection page/history generated from Builder templates, use [quick-build.md](quick-build.md). Its `POST extraCode/overrideCode` contract uses `filename` **without** `.py` and the fixed HTML routing value under `secrete`; this differs from `name`/`random_secrete` above. Metadata and source reads still use names **with** `.py`. Source saving, settings saving and hashtag verification are separate operations, not one atomic generation API. Some servers wrap raw HTML into a Python renderer; use the shared helper's AST/literal-content comparison and retain the full persisted-module hash rather than comparing the entire wrapper with raw HTML.
 
 ## Runtime API routes
 
