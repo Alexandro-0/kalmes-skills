@@ -1,4 +1,4 @@
 interface:
   display_name: "Kalmes Code Developer"
-  short_description: "Build quick prototypes or custom Kalmes code"
-  default_prompt: "Use $kalmes-develop-code to quickly prototype a basic Kalmes data page or develop custom APIs, pages, jobs, and modules; distinguish generated work from pending manual validation."
+  short_description: "Read Kalmes code, prototype pages, and build modules"
+  default_prompt: "Use $kalmes-develop-code to read a module or implement a change. For development, apply the $kalmes-build-software assessment once, then select a quick prototype or custom code and report the checks performed."

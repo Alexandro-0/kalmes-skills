@@ -33,7 +33,9 @@ kalmes-build-software
     └── kalmes-test-release
 ```
 
-AI Agent 可以依照當前任務選擇適合的 Skill，只有在需要時才載入詳細的操作內容。
+所有 Kalmes plugin 開發（新建、擴充、修復、續作）先從 `kalmes-build-software` 判斷影響範圍，再進入精簡修改或跨功能流程，讀取適用的專項規範。單純讀取、呼叫既有模組、封裝操作與 skills 維護仍使用各自入口。
+
+依賴自動選擇前，先確認 skills 出現在 Agent 的可用清單，並核對實際載入路徑與版本。Clone 或修改本 repository 不等於安裝或更新使用者的 skills；必要時明確指定 `$kalmes-build-software` 與可讀取的 `SKILL.md` 路徑。專案的 `AGENTS.md` 應指向此入口。開工時回報選用 skills 與檢查項目，完成時回報驗證證據及未驗證事項。
 
 這樣可以讓 Kalmes 相關知識更加：
 
@@ -58,7 +60,7 @@ AI Agent 可以依照當前任務選擇適合的 Skill，只有在需要時才�
 
 | Skill                                              | 用途                                                                                                     |
 | -------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| [`kalmes-build-software`](./kalmes-build-software) | 建立完整的 Kalmes 功能，協調資料結構、API、HTML、UI 設定、權限、測試、封裝、Release 與 Rollback 等流程。 |
+| [`kalmes-build-software`](./kalmes-build-software) | 所有 Kalmes plugin 新建、擴充、修復與續作的共同入口，依範圍選擇精簡或跨功能實作與驗收流程。 |
 | [`kalmes-project-context`](./kalmes-project-context) | 管理專案需求、有效設計、API／網頁／排程／角色／資料結構清單，以及跨對話開發交接。 |
 
 ## Connection & API

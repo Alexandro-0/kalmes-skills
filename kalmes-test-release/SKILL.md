@@ -39,6 +39,8 @@ Do not approve production release when any applicable item lacks evidence: serve
 
 When a knowledge project is in scope, use `$kalmes-project-context` to retrieve effective acceptance criteria and the exact version before testing. Append verification results, remaining failures, resource IDs and next steps in a handoff using the same run UUID. Update resource verification only with evidence. If the specification changed, identify stale results and revalidation needs rather than claiming the new version is verified.
 
+Report each selected acceptance item as verified (check, revision, target, role where relevant, observed result), not applicable (reason), or not verified (blocker and next check). Structural pack validation, HTTP import success and runtime acceptance are separate evidence; none substitutes for the others. Do not mark a required check not applicable merely because access is unavailable.
+
 Return a concise release record: environment, versions, changed IDs/routes, test matrix, results, remaining risks, monitoring, and rollback. Never include secrets. Require immediate password replacement and session revocation only if password fallback was used.
 
 ## Activity attribution

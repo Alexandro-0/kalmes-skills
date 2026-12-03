@@ -1,4 +1,4 @@
 interface:
   display_name: "Kalmes Software Builder"
-  short_description: "Prototype or deliver complete Kalmes features"
-  default_prompt: "Use $kalmes-build-software to create a quick validation prototype or deliver a complete Kalmes feature, according to the requested scope."
+  short_description: "Start, extend, fix, and resume Kalmes plugins"
+  default_prompt: "Use $kalmes-build-software to assess this plugin change, choose the standard FAP prototype or the relevant development workflow, and report acceptance evidence."
