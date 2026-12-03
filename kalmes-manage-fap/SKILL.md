@@ -29,6 +29,10 @@ Read [references/fap-collections.md](references/fap-collections.md) before desig
 8. Read every changed definition back and verify unique names, column indexes, roles, endpoints, parent links, version behavior, and plugin ownership.
 9. If runtime API or HTML modules are also required, continue with `$kalmes-develop-code`. If the request concerns record values rather than definitions, use `$kalmes-manage-data`.
 
+## Standard data-page preparation
+
+The FAP configuration UI merges its standard language defaults before saving; an API-created definition does not automatically receive them. Before generating standard pages, use `$kalmes-develop-code`'s shared `quick_feature.py` (new definition) or `quick_build.py` (existing definition). Its `prepare_language_pack()` preserves existing labels/custom keys and fills missing standard translations. An empty `languagePack` can produce an undefined Add button and blank breadcrumbs. Keep these labels in the definition, with the template's standard breadcrumbs and global language control; do not repair them through custom HTML/navigation. An explicit request for only schema work does not authorize generating pages.
+
 ## Safety
 
 - Never perform CRUD against the backing `dataManagement_config` collection through a generic data endpoint.

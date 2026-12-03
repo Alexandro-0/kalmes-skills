@@ -1,6 +1,6 @@
 ---
 name: kalmes-build-software
-description: Build complete plugin-scoped software features inside an existing Kalmes system by coordinating authentication, FAP collection definitions, data, Python APIs, single-file HTML pages, jobs, modules, files, email, branding, menus, translations, roles, testing, packaging, and rollback. Use when a user asks Codex outside Kalmes to implement an end-to-end Kalmes application, FAP workflow, dashboard, integration, plugin, web feature, or MES extension rather than one isolated change.
+description: Build complete plugin-scoped software features inside an existing Kalmes system by coordinating authentication, FAP collection definitions, data, Python APIs, single-file HTML pages, jobs, modules, files, email, branding, menus, translations, roles, testing, packaging, and rollback. Use when a user asks Codex outside Kalmes to implement an end-to-end Kalmes application, FAP workflow, dashboard, integration, plugin, web feature, or MES extension rather than one isolated change. Also route simple/initial/fastest prototype requests such as 簡單做、初步弄、最快的方法、先做雛形、快速驗證 to the quick-build path when standard data pages fit.
 ---
 
 # Build Kalmes Software
@@ -10,6 +10,12 @@ description: Build complete plugin-scoped software features inside an existing K
 Use this skill's documented Kalmes APIs for live application operations. Never bypass them through Docker/Compose commands or APIs, container shells, SSH, mounted runtime files, or direct database access, including for reads, diagnosis, verification, release or rollback. API errors, missing capabilities and reused sessions do not relax this rule. Stop the blocked operation and report the limitation instead of switching to infrastructure access. Read the shared operation boundary in `$kalmes-connect` -> `references/operation-boundary.md` for local-work and installation scope; it also applies when invoking another skill or delegating work.
 
 For an isolated API, page, query or configuration change, use its focused skill directly. For a feature spanning multiple surfaces, perform only the applicable steps below and pass the target, session, resolved identifiers and verification results between skills.
+
+Treat a production feature as complete only when its data, behavior, UI, access, verification, and recovery path are all addressed.
+
+For 「簡單做」「初步弄」「最快的方法」「先做雛形」「快速驗證」 or equivalent everyday wording, determine whether the user wants a basic prototype. When standard collection pages fit, design columns with `$kalmes-manage-fap` and route generation to `$kalmes-develop-code`'s quick-build mode. Do not require the user to know technical terminology, rewrite the standard layout by default, or silently turn a prototype into a full release project. Preserve essential authentication, existing restrictions, backups before overwrite and the canonical hashtag. Report runtime tests and permissions/account separation as verified, pending or out of scope according to evidence. Deliver it as a basis for extension, explicitly pending the user's manual validation; never equate successful generation with production readiness or completed acceptance.
+
+For a small record-keeping request without a redesign or business workflow, consider the standard templates even when the user does not say “simple.” Use the requested behavior to choose the path; wording alone does not require a custom application. In the standard path, plan columns and bilingual labels, then use the shared `quick_feature.py` entrypoint for definition/API/HTML/history creation. Deliver the generated standard interface and its direct location; add no navigation, language controls, menu registration or extra business logic without a request. Missing standard translations belong in the definition's language pack. Do not turn a small form into a larger plugin project merely because the user says “功能”.
 
 ## Mandatory connection gate
 
@@ -25,12 +31,12 @@ Only when password fallback is used, tell the user before starting that they mus
 
 ## Workflow
 
-1. Confirm the URL, API key or fallback account/password, target environment, requested behavior, roles, and acceptance criteria. Establish a stable ASCII plugin code; preserve the user's existing plugin code when continuing prior work.
+1. Confirm the URL, API key or fallback account/password, target environment, requested behavior, roles, and acceptance criteria. Establish a stable ASCII plugin code; preserve the user's existing plugin code when continuing prior work. Resolve and record its canonical hashtag at the same time (default to the plugin code for new applications), and reuse that exact tag throughout this session's work on the same plugin.
 2. Use `$kalmes-connect` when a new authenticated session is needed.
 3. Map the acceptance criteria to affected surfaces first. Inventory only those resources and their dependencies. Reuse verified identifiers and definitions within the task. Refresh mutable state before a write if it may have changed.
 4. Design the feature using [references/workflow.md](references/workflow.md). For portable HTML/API features, default to shared installation with explicit `flat=true` and plugin-prefixed code/helper filenames; use versioned installation only for a documented requirement with verified routing. Follow `$kalmes-transfer-plugin` -> `references/deployment-routing.md` before implementation. Carry the folder and routing decisions through development, page registration and release. Identify reversible and destructive changes.
 5. Design or update FAP definitions and their parent/reference graph with `$kalmes-manage-fap`; use `$kalmes-manage-data` for runtime records and files.
-6. Implement APIs, HTML, initialization jobs, schedules, and shared modules with `$kalmes-develop-code`. Exercise existing runtime modules through `$kalmes-invoke-module`.
+6. Implement APIs, HTML, initialization jobs, schedules, and shared modules with `$kalmes-develop-code`. Apply `$kalmes-develop-code`'s mandatory hashtag rule to every plugin-owned item created or changed, including wrappers, jobs and shared modules owned by this plugin; read metadata back to verify persistence. Preserve separately owned platform dependencies. Exercise existing runtime modules through `$kalmes-invoke-module`.
 7. If the feature sends email, operate it with `$kalmes-send-email`; use its fast path for an explicit send request and enter setup or diagnosis only when needed.
 8. Configure requested system name/logo branding, register pages and menu structure, and update both language packs with `$kalmes-configure-ui`.
 9. Configure accounts, roles, category denial, action denial, and page roles with `$kalmes-manage-access`.
@@ -54,7 +60,7 @@ When a knowledge project is in scope, use `$kalmes-project-context` before imple
 
 ## Definition of done
 
-Require all applicable items: verified plugin code and FAP definitions, persisted data, validated API, working HTML/page, verified system name/logo branding, registered menu, two language packs, enforced roles, file handling, scheduled behavior, negative tests, version/backup, inspected portable plugin pack when requested, release evidence, rollback steps, and credential-rotation reminder.
+For a quick prototype, use the quick-build handoff: identify the generated basis, exact tests performed, gaps in permissions/account separation and backup/recovery, and the user's pending manual acceptance. Completing source generation does not complete that acceptance. Full delivery requires all applicable items: verified plugin code, consistent persisted canonical hashtag on all in-scope application code, separately verified FAP ownership and definitions, persisted data, validated API, working HTML/page, verified system name/logo branding, registered menu, two language packs, enforced roles, file handling, scheduled behavior, negative tests, version/backup, inspected portable plugin pack when requested, release evidence, rollback steps, and credential-rotation reminder.
 
 ## Activity attribution
 

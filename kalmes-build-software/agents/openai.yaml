@@ -1,4 +1,4 @@
 interface:
   display_name: "Kalmes Software Builder"
-  short_description: "Build branded software features inside Kalmes"
-  default_prompt: "Use $kalmes-build-software to build and safely deliver a complete branded Kalmes feature."
+  short_description: "Prototype or deliver complete Kalmes features"
+  default_prompt: "Use $kalmes-build-software to create a quick validation prototype or deliver a complete Kalmes feature, according to the requested scope."

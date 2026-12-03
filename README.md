@@ -85,7 +85,7 @@ This allows Kalmes-related knowledge to remain:
 
 | Skill                                          | Purpose                                                                                                    |
 | ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| [`kalmes-develop-code`](./kalmes-develop-code) | Develop and maintain Kalmes Extra Code APIs, HTML pages, jobs, schedulers, and reusable Python modules.    |
+| [`kalmes-develop-code`](./kalmes-develop-code) | Quickly prototype basic data/history pages from Builder templates, or develop custom Kalmes APIs, pages, jobs and modules; report pending manual validation.    |
 | [`kalmes-configure-ui`](./kalmes-configure-ui) | Configure Kalmes branding, embedded pages, menus, routes, labels, language packs, and UI-related settings. |
 
 ## Access & Operations
@@ -100,7 +100,7 @@ This allows Kalmes-related knowledge to remain:
 
 | Skill                                                | Purpose                                                                                                      |
 | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| [`kalmes-transfer-plugin`](./kalmes-transfer-plugin) | Safely export, preflight, import, verify, and roll back plain or encrypted Kalmes plugin tar packages.       |
+| [`kalmes-transfer-plugin`](./kalmes-transfer-plugin) | Check packaging dependencies, export by hashtag, give exact page selections, and safely import or roll back Kalmes plugin tar packages.       |
 | [`kalmes-test-release`](./kalmes-test-release)       | Verify, package, release, monitor, and roll back Kalmes custom features.                                     |
 
 ## Skill Maintenance
