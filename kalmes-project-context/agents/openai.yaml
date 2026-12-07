@@ -1,4 +1,4 @@
 interface:
   display_name: "Kalmes Project Context"
   short_description: "Manage project requirements, resources and handoffs"
-  default_prompt: "Use $kalmes-project-context to read the effective requirements and inventory, then record the development handoff."
+  default_prompt: "Use $kalmes-project-context to save or revise plugin plans, designs and acceptance criteria in Requirements and Design, and link acceptance results to the tested requirement version."

@@ -61,7 +61,7 @@ kalmes-build-software
 | Skill                                              | 用途                                                                                                     |
 | -------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
 | [`kalmes-build-software`](./kalmes-build-software) | 所有 Kalmes plugin 新建、擴充、修復與續作的共同入口，依範圍選擇精簡或跨功能實作與驗收流程。 |
-| [`kalmes-project-context`](./kalmes-project-context) | 管理專案需求、有效設計、API／網頁／排程／角色／資料結構清單，以及跨對話開發交接。 |
+| [`kalmes-project-context`](./kalmes-project-context) | 將插件規劃、設計與驗收標準存入「需求與設計」，將驗收結果連回實測的需求版本，並維護資源清單與跨對話交接。 |
 
 ## Connection & API
 
