@@ -105,7 +105,7 @@ For a new plugin-scoped FAP feature:
 
 ## Completion
 
-For work tied to a knowledge project, use `$kalmes-project-context` to read its effective requirement and relevant resources before editing. After validation, update affected API/page/schedule/schema resources with source locations, dependencies and evidence, then append a handoff tied to the actual requirement version and run UUID. Keep source in its existing source store; do not copy credentials or full source files into project knowledge. Missing support does not block independently authorized local work.
+For work tied to a knowledge project, use `$kalmes-project-context` before editing to read the effective requirement and relevant resources and save any new or revised plan, design or acceptance criteria to that requirement. After validation, update affected API/page/schedule/schema resources with source locations, dependencies and evidence, then append a handoff tied to the actual requirement version and run UUID. Keep source in its existing source store; do not copy credentials or full source files into project knowledge. Missing support does not block independently authorized local work.
 
 For each selected acceptance item, report verified with the check and observed result, not applicable with a reason, or not verified with its blocker and next check. Identify local-only results separately from live verification.
 

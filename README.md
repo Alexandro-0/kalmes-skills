@@ -61,7 +61,7 @@ This allows Kalmes-related knowledge to remain:
 | Skill                                              | Purpose                                                                                                                                                         |
 | -------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [`kalmes-build-software`](./kalmes-build-software) | Common entry for new, extended, fixed and resumed Kalmes plugins; selects focused or multi-surface implementation and acceptance workflows. |
-| [`kalmes-project-context`](./kalmes-project-context) | Maintain project requirements, effective designs, API/page/schedule/role/schema inventories, and cross-session handoffs. |
+| [`kalmes-project-context`](./kalmes-project-context) | Save plugin plans, designs and acceptance criteria in Requirements and Design, link test results to the tested version, and maintain resource inventories and handoffs. |
 
 ## Connection & API
 

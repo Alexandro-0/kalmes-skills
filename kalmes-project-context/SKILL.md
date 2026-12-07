@@ -1,6 +1,6 @@
 ---
 name: kalmes-project-context
-description: Read and maintain Kalmes project requirements, effective designs, API/page/schedule/role/schema inventories, revision history, and development handoffs across agent sessions. Use when resuming a project, recording requested requirements or decisions, mapping dependencies, or saving progress. Does not execute the resources it documents.
+description: Read and maintain Kalmes project requirements, effective designs, API/page/schedule/role/schema inventories, revision history, and development handoffs across agent sessions. Use when drafting or revising plugin plans, designs or acceptance documents, recording requirements or decisions, resuming a project, mapping dependencies, or saving progress. Does not execute the resources it documents.
 ---
 
 # Kalmes Project Context
@@ -18,9 +18,20 @@ Use the authenticated `project-context` HTTP API. Read [references/api.md](refer
 3. Get `projects/<id>/context`, preferably with `requirement_id`. Read full relevant documents by ID and follow list cursors when `has_more` is true. A partial context is not a complete inventory.
 4. Preserve the requirement version and document revisions used for this run. Distinguish effective specifications, drafts and observed facts. Explicit new user instructions take precedence over stored specifications; record the change and its source.
 
-## Record requested work
+## Save plugin documents to Requirements and Design (需求與設計)
 
-- Capture scope, design, decisions/rationale, stable acceptance IDs and open questions. Preserve the original intent; do not present an agent assumption as an accepted decision.
+When project documentation is in scope and the agent prepares, receives or revises a plugin plan, design or acceptance document, resolve its knowledge project using the steps above. With project write authorization, save a reviewable first draft before implementation or at delivery of a planning-only task. Apply later revisions to the same requirement. Respect a local-only request. If the intended project is ambiguous or the write is unavailable, retain the document and report the pending save and its cause.
+
+| Document | Content to save |
+| --- | --- |
+| Plan or design | Put the goal, scope and requested behavior in `requirements_md`, the proposed implementation in `design_md`, confirmed decisions and rationale in `decisions_md`, and unresolved questions in `open_questions_md`. Label assumptions as proposals. |
+| Acceptance plan | Save observable expected outcomes in `acceptance` using stable IDs. When updating the array, preserve existing IDs and criteria outside the change. |
+| Acceptance report | Append results and evidence by acceptance ID in the handoff's `validation_md`, including failed or untested items. Use the `requirement_id` and `requirement_version` actually tested. Under an acceptance report heading in `design_md`, save the report title, tested version, brief outcome and handoff ID so readers can find the evidence from the requirement. |
+
+Keep enough content in Kalmes for a teammate to understand the document. For a separately maintained file, include its title, project-relative path or durable link, and revision when known. For a chat-only document, save its substantive text directly. For a supplied report with an unknown tested version, record that gap and identify the version before attributing its results. Follow the API field limits and omit credentials and private machine paths.
+
+Find the existing requirement by ID or stable key. Create a missing one under `projects/<id>/requirements` or merge the changed fields into its current version. Skip unchanged content. After a write, read back the saved fields, ID and version before reporting success. Adding a report summary to a published design creates a new draft. If saving the summary fails after the handoff succeeds, reuse the handoff ID when completing the update.
+
 - Publish a specification when user instructions or the established project workflow authorize it. Existing explicit approval is sufficient; do not ask for it again. Publishing a specification does not deploy software.
 - Read current content before a write. PATCH intended `data` fields with the integer `version` and a meaningful `reason`. On 409, reread and merge; never blindly retry with a newer version or overwrite another agent's changes.
 - Reuse stable keys for create retries. Identical creates by the same owner return the existing document; changed content returns 409. After an uncertain response, read back by key before retrying.
