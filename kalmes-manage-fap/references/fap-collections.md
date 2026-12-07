@@ -48,7 +48,6 @@ Typical create body:
   "type": "dataflow",
   "parentWorkflow": "",
   "childrenProcedure": "",
-  "languagePack": [],
   "apiPrompt": [],
   "uiPrompt": "",
   "version": "2.0+",
@@ -62,6 +61,7 @@ Typical create body:
 - `parentWorkflow`: parent collection name for a sheet child; otherwise empty.
 - `version`: preserve the current value on edits. New definitions use `2.0+`.
 - `plugin`: stable plugin ownership code.
+- `languagePack`: populate the FAP UI's standard defaults when creating a definition for standard pages. The abbreviated body above omits this field; do not deploy that omission or an empty list as a finished page definition. Use `prepare_language_pack()` from `$kalmes-develop-code`'s shared script; preserve customized labels and extra keys on edits. Its standard `breadcrumb1`/`breadcrumb2`/`breadcrumb3` and `add` labels feed the existing components. Do not create a second breadcrumb or local language selector.
 
 Do not send generated `id`, timestamp, or visibility fields in a create body unless the deployment contract explicitly requires them.
 

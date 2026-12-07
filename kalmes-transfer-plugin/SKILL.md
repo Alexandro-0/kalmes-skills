@@ -1,6 +1,6 @@
 ---
 name: kalmes-transfer-plugin
-description: Export Kalmes plugin components into a portable .tar pack and safely preflight, import, upgrade, verify, and roll back plain or device-bound encrypted plugin packs through authenticated APIs. Use when a user asks to export, download, package, inspect, install, import, upload, migrate, or upgrade a Kalmes plugin tar; move a plugin between Kalmes environments; or diagnose a plugin pack format or import failure.
+description: Export Kalmes plugin components into a portable .tar pack and safely preflight, import, upgrade, verify, and roll back plain or device-bound encrypted plugin packs through authenticated APIs. Use when a user asks to export, download, package, inspect, install, import, upload, migrate, or upgrade a Kalmes plugin tar; move a plugin between Kalmes environments; diagnose a plugin pack format or import failure; package an application by hashtag with dependency checks; or get exact create-plugin page selections for a complete release.
 ---
 
 # Transfer Kalmes Plugin Packs
@@ -15,7 +15,7 @@ Use the authenticated Kalmes plugin-pack APIs for portable Extra Code releases. 
 
 For inspection of a supplied plain tar, run the local preflight and report its findings. For live export or import, reuse the valid session for the same target and acting account; otherwise connect with `$kalmes-connect`. Never persist or echo credentials or JWTs.
 
-For export, also require the intended plugin name, immutable version, exact code/FAP/ENV scope, and a secure local output path. For import, require the tar path, whether it is plain or device-bound encrypted, and the expected plugin/version.
+For export, resolve the intended plugin name, immutable version, exact code/FAP/ENV scope, and a secure local output path from the current request or established release profile. Discover the scope rather than requiring the user to enumerate dependencies. Ask only about unresolved choices. For import, require the tar path, whether it is plain or device-bound encrypted, and the expected plugin/version.
 
 Treat import as a high-impact mutation. It can overwrite code and metadata, merge ENV/UI/language/access/FAP definitions, and automatically execute every packaged `Initial` module. It is not transactional and may partially succeed. Before upload, inventory collisions, back up every affected object, state the exact target and changes, and obtain explicit confirmation immediately before the mutation. Never upload a tar merely to inspect it.
 
@@ -23,8 +23,15 @@ Read [references/plugin-pack-api.md](references/plugin-pack-api.md) before expor
 
 For portable HTML/API plugins or a change of installation mode, also read [references/deployment-routing.md](references/deployment-routing.md). Choose the mode and verify source locations, destination folders, page targets, and API callers together; `flat` is not an isolated packaging switch.
 
+## Complete application packaging
+
+For hashtag-based packaging, application completeness checks, or manual page instructions, read [references/export-completeness.md](references/export-completeness.md). Build one dependency inventory and resolved manifest for either delivery mode. Account for shared code, FAP relations, UI/access metadata, ENV, initialization, runtime prerequisites and separate data/file migrations. Resolve required gaps before calling a release complete.
+
+A guide must give exact values, selections, options and counts for each page step. A guide alone is not an exported package; structural tar validation alone is not a working target installation.
+
 ## Choose the operation
 
+- Prepare exact page instructions: use the completeness workflow and give filled Step 1–5 selections plus any separate migration requirements; do not export merely to produce a guide.
 - Export a plain portable pack: `POST event/plugin/pack` with JSON; save the binary response.
 - Import or upgrade a plain pack: `POST extracode/pluginPack` with multipart field `file`.
 - Import a device-bound encrypted pack: `POST event/activenpg` with multipart field `file` only when it was prepared for the target installation.
@@ -48,13 +55,13 @@ For an encrypted pack, do not claim that plain-tar inspection passed. Verify its
 
 ## Export workflow
 
-1. Confirm source environment and resolve metadata, source folders, FAP definition IDs and ENV names for the requested resources. Reuse readiness from the current connection.
+1. Confirm source environment and resolve metadata, source folders, FAP definition IDs and ENV names for the requested resources. Reuse readiness from the current connection. For a complete application release, close the dependency inventory using the completeness reference; a hashtag match alone is insufficient.
 2. Use a stable ASCII `name` and immutable `version` containing only letters, digits, dots, underscores, or hyphens. Reject separators, traversal text, or a reused release version.
 3. Select a non-empty `resources` list with each current metadata `id`, exact filename, and source `plugin` folder. Select FAP definitions by ID. Package ENV names with non-secret examples only; the exporter does not copy current ENV values.
    Read source pages via `GET event/overrdiePage` and associate them with selected HTML modules using their preview `target_url`. Require each associated `name_key` to equal its exact filename without the final `.py`. If mismatched, report it and repair only when in scope; do not silently export without that page. Record expected page keys independently of the exported metadata. The exporter reads config through its compatibility hook; do not assume `embeddedPageSettings` will automatically be included.
 4. Use explicit `flat=true` as the standard for new plugin releases. Prefix every code filename, including helpers, with a stable plugin-specific name and review shared-directory collisions. Use `flat=false` only for a documented need such as side-by-side code versions with verified destination routing; preserve existing packs during inspection rather than silently converting them. Keep `resources[].plugin` pointing to the actual source regardless of destination mode. Set `expose` independently and follow the deployment routing contract for page/API selectors.
 5. Submit the manifest to `POST event/plugin/pack`. Require a successful binary response; preserve the server filename when available and calculate a SHA-256 checksum.
-6. Run `inspect_plugin_tar.py` with `--expect-page` for every expected page. Confirm `meta.json` matches the requested name/version/scope, every selected code file is declared and present, and `override` includes the expected pages with their roles, menu categories and labels in both language packs. Treat missing expected settings as an incomplete export even if the download succeeded. An empty `override` is valid for API-only or deliberately unregistered HTML packs, not for a requested transfer of registered pages.
+6. Run `inspect_plugin_tar.py` with `--expect-page` for every expected page. Confirm `meta.json` matches the requested name/version/scope, every selected code file is declared and present, and `override` includes the expected pages with their roles, menu categories and labels in both language packs. Treat missing expected settings as an incomplete export even if the download succeeded. An empty `override` is valid for API-only or deliberately unregistered HTML packs, not for a requested transfer of registered pages. Reconcile contents and source versions with the resolved dependency inventory, including FAP, UI/access metadata and ENV; list required separate migrations and target prerequisites.
 7. Store the tar and checksum in the approved release location. Do not treat the pack as a backup of business data, arbitrary resources, ENV secrets, or complete system config.
 
 ## Import workflow
@@ -71,7 +78,7 @@ For an encrypted pack, do not claim that plain-tar inspection passed. Verify its
 
 ## Completion
 
-Report the operation, source and target environments, plugin/version, plain or encrypted mode, filename, size, SHA-256, included or affected resources, preflight result, confirmation, HTTP result, read-back tests, `Initial` verification, required ENV follow-up, rollback material, and unresolved risks. Never include secrets, JWTs, ENV values, or sensitive source.
+For guide-only work, report the resolved inventory, exact page instructions, gaps and pending verification. For executed transfers, report the operation, source and target environments, plugin/version, plain or encrypted mode, filename, size, SHA-256, included or affected resources, preflight result, confirmation, HTTP result, read-back tests, `Initial` verification, required ENV follow-up, rollback material, and unresolved risks. State whether only inventory, the exported archive, or the target installation was verified. Never include secrets, JWTs, ENV values, or sensitive source.
 
 ## Activity attribution
 

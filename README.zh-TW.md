@@ -87,7 +87,7 @@ kalmes-build-software
 
 | Skill                                          | 用途                                                                                       |
 | ---------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| [`kalmes-develop-code`](./kalmes-develop-code) | 開發與維護 Kalmes Extra Code API、HTML Page、Job、Scheduler 與可重複使用的 Python Module。 |
+| [`kalmes-develop-code`](./kalmes-develop-code) | 依「簡單做、初步弄、最快的方法」快速建立資料維護／歷史頁雛形，或開發客製程式；明確交代待人工驗證與後續補強項目。 |
 | [`kalmes-configure-ui`](./kalmes-configure-ui) | 設定 Kalmes Branding、Embedded Page、Menu、Route、Label、Language Pack 與 UI 相關設定。    |
 
 ## Access & Operations
@@ -102,7 +102,7 @@ kalmes-build-software
 
 | Skill                                                | 用途                                                                                               |
 | ---------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| [`kalmes-transfer-plugin`](./kalmes-transfer-plugin) | 安全地匯出、預檢、匯入、驗證及回滾一般或加密的 Kalmes Plugin tar 套件。                            |
+| [`kalmes-transfer-plugin`](./kalmes-transfer-plugin) | 檢查打包依賴、依 hashtag 匯出、提供頁面逐項選取指南，並安全匯入、驗證及回滾 Kalmes Plugin tar 套件。                            |
 | [`kalmes-test-release`](./kalmes-test-release)       | 驗證、封裝、Release、監控與 Rollback Kalmes 自訂功能。                                             |
 
 ## Skill Maintenance
