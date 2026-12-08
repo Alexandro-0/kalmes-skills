@@ -1,4 +1,4 @@
 interface:
   display_name: "Kalmes UI and Branding Configurator"
-  short_description: "Read and configure Kalmes identity, menus, and language"
-  default_prompt: "Use $kalmes-configure-ui to read or change the Kalmes system name, logo, menus, pages, and translations."
+  short_description: "Configure Kalmes branding, submenus, pages, and languages"
+  default_prompt: "Use $kalmes-configure-ui to read or change Kalmes branding, menu categories and subcategories, page placement, and translations."

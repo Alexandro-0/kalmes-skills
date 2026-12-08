@@ -1,6 +1,6 @@
 ---
 name: kalmes-configure-ui
-description: Read or configure Kalmes branding, displayed system name, logo, embedded pages, menu categories and ordering, routes, labels, and two language packs. Use when identifying the live Kalmes system name, replacing its name or logo, adding a custom HTML page, reorganizing menus, creating menu categories, changing translations, or resetting language and sign-in page configuration.
+description: Read or configure Kalmes branding, displayed system name, logo, embedded pages, menu categories, subcategories and ordering, routes, labels, and two language packs. Use when identifying the live Kalmes system name, replacing its name or logo, adding a custom HTML page, reorganizing menus or moving pages into subcategories, creating hierarchical menus, changing translations, or resetting language and sign-in page configuration.
 ---
 
 # Configure Kalmes UI
@@ -19,11 +19,13 @@ For protected calls, reuse the valid session for the same target and account. If
 
 Consult the relevant section of [references/ui-api.md](references/ui-api.md) for the affected config, menu, embedded page or language pack.
 
+For parent/subcategory menus or a category-only page move, read [references/menu-hierarchy.md](references/menu-hierarchy.md). It covers deployment checks, dotted category keys, translations, ordering, full-key access rules, batch updates, cache verification and precise rollback. Menu organization does not change plugin ownership, FAP definitions, Extra Code or package membership.
+
 For Extra Code pages installed in plugin folders, also follow `$kalmes-transfer-plugin` -> `references/deployment-routing.md`. Keep the exact page-name contract while selecting the installed HTML folder through the verified preview query. Verify that iframe URL assembly preserves it and that the page calls the intended API folder.
 
-## Mandatory HTML embedded-page key
+## HTML registration and connection scope
 
-Every embedded page that targets a Kalmes Extra Code `Html` route MUST use this fixed 16-character `key16` value:
+When creating an embedded Extra Code `Html` page, implementing its HTML connection, or explicitly repairing that connection, use this fixed 16-character `key16` value:
 
 ```text
 aigencodeskalmes
@@ -35,12 +37,14 @@ Rules:
 - The value must be exactly `aigencodeskalmes`.
 - Never omit it, set it to `null`, use an empty value, generate a random value, or ask the user for a replacement.
 - It must match the `random_secrete` used when the corresponding `Html` Extra Code is created or updated by `$kalmes-develop-code`.
-- If an existing embedded HTML page has a missing or different `key16`, normalize it to `aigencodeskalmes` when that page is updated.
+- Normalize a legacy connection only when connection repair is in scope, coordinating the page value and corresponding HTML metadata together.
 - Do not include the key in completion reports or user-facing page content.
+
+For a category-only move, preserve the existing page and HTML connection pair, including legacy values. In the submitted candidate, change only the selected page's `menu_category`; preserve ID, `name_key`, route, target URL/query, roles, page index, visibility and all other fields. API readback may differ only in explicitly verified server-managed fields, such as a deployment-confirmed `updated_at` update; keep all other comparisons strict and never ignore unknown fields. This exception does not relax the full-state pre-write concurrency check. Follow `references/menu-hierarchy.md` for the separate comparison stages. Do not normalize keys, rename routes or update Extra Code as a side effect of menu organization. Report an observed connection problem separately without exposing its values.
 
 ## Workflow
 
-For an embedded Extra Code HTML page, derive `name_key` from the exact code filename by removing only the final `.py`; preserve case. For example, `RinkFlowHomePage.py` requires `name_key: "RinkFlowHomePage"` and a preview URL whose path ends in `/RinkFlowHomePage` (before any query). The current plugin exporter matches this name exactly and silently omits mismatches. A working preview alone does not prove export compatibility. Keep both language-pack label keys equal to `name_key`. The final path segment of `override_path` MUST also equal this exact filename stem: use `/<name_key>` without a deployment prefix, or `<verified deployment prefix>/<name_key>` when one is required. Preserve case; do not substitute a display label, lowercase form, or kebab-case slug. For example, `boshiQualityMonitorPage.py` under `/kalmes`, use `/kalmes/boshiQualityMonitorPage`. Custom display text and menu category may differ. This route naming requirement is separate from the exporter's `name_key` matching behavior.
+When registering or explicitly repairing an embedded Extra Code HTML page, derive `name_key` from the exact code filename by removing only the final `.py`; preserve case. For example, `RinkFlowHomePage.py` requires `name_key: "RinkFlowHomePage"` and a preview URL whose path ends in `/RinkFlowHomePage` (before any query). The current plugin exporter matches this name exactly and silently omits mismatches. A working preview alone does not prove export compatibility. Keep both language-pack label keys equal to `name_key`. The final path segment of `override_path` MUST also equal this exact filename stem: use `/<name_key>` without a deployment prefix, or `<verified deployment prefix>/<name_key>` when one is required. Preserve case; do not substitute a display label, lowercase form, or kebab-case slug. For example, `boshiQualityMonitorPage.py` under `/kalmes`, use `/kalmes/boshiQualityMonitorPage`. Custom display text and menu category may differ. This route naming requirement is separate from the exporter's `name_key` matching behavior.
 
 For existing mismatches, report the affected record and references before changing identity. When repair is in scope, update the existing record by ID, migrate its labels/references and links to any changed `override_path`, and verify navigation; do not create a duplicate page or blindly rename code. See the embedded-page section of `references/ui-api.md` for export/import limitations.
 
@@ -48,11 +52,11 @@ For existing mismatches, report the affected record and references before changi
 2. For branding changes, save the current `mes.manufacture_name` and `mes.logo`; upload the replacement logo, merge its returned URL and the new name into the complete current `mes` object, then patch config.
 3. Choose unique stable keys for route, page, menu category, and translation labels.
 4. Ensure the target HTML Extra Code route works before registering the page.
-5. Register or update the embedded page, including `override_path`, `target_url`, `menu_category`, `roles`, language name keys, and mandatory `key16: "aigencodeskalmes"` for an Extra Code HTML target.
+5. For page registration or connection repair, set `override_path`, `target_url`, `menu_category`, `roles`, language name keys, and the mandatory HTML key under the connection rules above. For category-only moves, follow the preservation and batch-update workflow in `references/menu-hierarchy.md` instead.
 6. Update `extra_menu.ordering` and `extra_menu.extension` without dropping unrelated categories.
 7. Add every new label to both `language_pack1` and `language_pack2`. Do not silently copy one language unless the user requests it.
 8. Apply category/action access through `$kalmes-manage-access`.
-9. Reload and verify the affected surface. For a brand change, check the displayed identity. For navigation or embedded-page changes, test desktop/mobile and direct routes, both languages, allowed/denied access, missing-page behavior and the HTML key mapping as applicable.
+9. Reload and verify the affected surface. For a brand change, check the displayed identity. For navigation or embedded-page changes, test desktop/mobile and direct routes, both languages, allowed/denied access, missing-page behavior and the HTML key mapping as applicable. Separate API checks from browser checks; report untested languages, viewports and roles explicitly instead of treating a successful admin desktop check as complete coverage.
 
 ## Mutation rules
 
@@ -61,7 +65,7 @@ For existing mismatches, report the affected record and references before changi
 - Treat uploaded logo files as untrusted. Prefer PNG for the current `logoImg.png` convention, validate content/size, and never upload SVG/HTML active content without an explicit security review.
 - Preserve existing menu extension entries and ordering unless removal is requested.
 - The deployed endpoint is misspelled `overrdiePage`; use it exactly.
-- For embedded Extra Code HTML pages, always set `key16` to `aigencodeskalmes`.
+- Apply the HTML key convention when creating or repairing connections; preserve existing connection pairs during category-only changes.
 - Do not use menu visibility as server authorization.
 - Reset endpoints are destructive configuration resets; require explicit confirmation and a saved copy.
 

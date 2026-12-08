@@ -88,7 +88,7 @@ This allows Kalmes-related knowledge to remain:
 | Skill                                          | Purpose                                                                                                    |
 | ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
 | [`kalmes-develop-code`](./kalmes-develop-code) | Quickly prototype basic data/history pages from Builder templates, or develop custom Kalmes APIs, pages, jobs and modules; report pending manual validation.    |
-| [`kalmes-configure-ui`](./kalmes-configure-ui) | Configure Kalmes branding, embedded pages, menus, routes, labels, language packs, and UI-related settings. |
+| [`kalmes-configure-ui`](./kalmes-configure-ui) | Configure Kalmes branding, embedded pages, menu categories/subcategories, safe page moves, routes, labels, and language packs. |
 
 ## Access & Operations
 

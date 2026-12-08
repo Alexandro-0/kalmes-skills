@@ -88,7 +88,7 @@ kalmes-build-software
 | Skill                                          | 用途                                                                                       |
 | ---------------------------------------------- | ------------------------------------------------------------------------------------------ |
 | [`kalmes-develop-code`](./kalmes-develop-code) | 依「簡單做、初步弄、最快的方法」快速建立資料維護／歷史頁雛形，或開發客製程式；明確交代待人工驗證與後續補強項目。 |
-| [`kalmes-configure-ui`](./kalmes-configure-ui) | 設定 Kalmes Branding、Embedded Page、Menu、Route、Label、Language Pack 與 UI 相關設定。    |
+| [`kalmes-configure-ui`](./kalmes-configure-ui) | 設定 Kalmes 品牌、嵌入頁面、選單分類／子類別、安全搬移頁面、路由、標籤與語系包。    |
 
 ## Access & Operations
 
