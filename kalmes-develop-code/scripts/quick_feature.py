@@ -149,6 +149,7 @@ def apply_feature(client, definition, canonical, backup_dir, overwrite=False, ou
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--definition", type=Path, required=True)
+    qb.add_activity_arguments(parser)
     parser.add_argument("--url", required=True)
     parser.add_argument("--environment", required=True, choices=("development", "test", "staging", "production"))
     parser.add_argument("--hash-tag", required=True)
@@ -169,11 +170,15 @@ def main(argv=None):
         if not qb.TAG.fullmatch(args.hash_tag) or not qb.IDENTIFIER.fullmatch(args.api_key_env):
             raise qb.Failure("Invalid canonical hashtag or environment variable name")
         definition = prepare_definition(json.loads(args.definition.read_text(encoding="utf-8")))
+        activity = qb.activity_headers(args.agent, args.run_id)
+        plugin = qb.plugin_label(definition["plugin"])
         key = os.environ.get(args.api_key_env) or getpass.getpass("Kalmes API key (hidden): ")
         if not key:
             raise qb.Failure("An API key is required")
         client = qb.Client(args.url, key, args.allow_local_self_signed)
         key = None
+        client.activity = activity
+        client.plugin_hint = client.plugin = plugin
         client.connect()
         if args.apply:
             result = apply_feature(client, definition, args.hash_tag, args.backup_dir, args.overwrite, args.outputs)

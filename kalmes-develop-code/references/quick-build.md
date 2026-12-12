@@ -67,15 +67,17 @@ Offline JavaScript behavior tests can run with Node.js through `KALMES_TEST_NODE
 
 ## Script operation
 
+Both commands require `--agent` and `--run-id`. Set the example shell variables `AGENT` and `RUN_ID` to the actual agent and the current task UUID from auto-start (otherwise generate one UUID per task). Reuse both across preview and apply. Authenticated calls use `kalmes-develop-code`. For an existing collection, pass `--plugin` when already known so the first lookup is labeled. Otherwise the client learns ownership from the definition. Never substitute the hashtag or URL prefix.
+
 `scripts/quick_build.py` uses Python 3.9+ standard libraries. Run `--help` for flags. It accepts an API key from the environment variable named by `--api-key-env` (default `KALMES_API_KEY`), otherwise from a hidden prompt. Never put a key or JWT in a command argument, file, example or report. The helper keeps its session in process memory, refuses HTTP and redirects, and does not print full source, routing keys or server error bodies.
 
 For a new feature, save the planned FAP create payload as a credential-free JSON file. Include stable collection/plugin identifiers, display name, columns with bilingual names, explicit existing roles, required/hidden flags and deterministic indexes. The entrypoint prepares standard language defaults; it does not design or broaden permissions. Inspect the deployment's `system_roles` first. Preview and apply:
 
 ```sh
 python scripts/quick_feature.py --definition /protected/planned-definition.json \
-  --url https://kalmes.example/project/api/ --environment test --hash-tag equipment_demo
+  --agent "$AGENT" --run-id "$RUN_ID" --url https://kalmes.example/project/api/ --environment test --hash-tag equipment_demo
 python scripts/quick_feature.py --definition /protected/planned-definition.json \
-  --url https://kalmes.example/project/api/ --environment test --hash-tag equipment_demo \
+  --agent "$AGENT" --run-id "$RUN_ID" --url https://kalmes.example/project/api/ --environment test --hash-tag equipment_demo \
   --apply --backup-dir /protected/kalmes-recovery
 ```
 
@@ -85,7 +87,7 @@ For an existing definition, use the narrower source-generation entrypoint. Previ
 
 ```sh
 python scripts/quick_build.py \
-  --url https://kalmes.example/project/api/ \
+  --agent "$AGENT" --run-id "$RUN_ID" --url https://kalmes.example/project/api/ \
   --environment test --collection equipment_demo --hash-tag equipment_demo
 ```
 
@@ -93,7 +95,7 @@ Review exact outputs, ownership, collisions and the target environment before ap
 
 ```sh
 python scripts/quick_build.py \
-  --url https://kalmes.example/project/api/ \
+  --agent "$AGENT" --run-id "$RUN_ID" --url https://kalmes.example/project/api/ \
   --environment test --collection equipment_demo --hash-tag equipment_demo \
   --apply --backup-dir /protected/kalmes-recovery
 ```

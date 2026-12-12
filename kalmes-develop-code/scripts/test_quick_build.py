@@ -18,7 +18,13 @@ from urllib.parse import parse_qs, urlsplit
 import quick_build as qb
 
 
+RUN_ID = "cf7e0259-e0e7-4095-88c3-da02f58951bd"
+
+
 class FakeKalmes:
+    plugin_hint = ""
+
+
     def __init__(self):
         self.project = "project"
         self.calls = []
@@ -368,6 +374,46 @@ class BuildTests(unittest.TestCase):
 
 
 class ClientTests(unittest.TestCase):
+    def test_invalid_labels(self):
+        for agent, run in [("bad\r\nname", RUN_ID), ("codex", "invalid"), (" ", RUN_ID)]:
+            with self.assertRaises(qb.Failure):
+                qb.activity_headers(agent, run)
+        with self.assertRaises(qb.Failure):
+            qb.plugin_label("bad\nname")
+        self.assertEqual(qb.plugin_label("\u6e2c"), "%E6%B8%AC")
+
+    def test_plugin_scope(self):
+        client = FakeKalmes()
+        qb.build_plan(client, "demo", "different_tag", ["dataApi"])
+        self.assertEqual(client.plugin, "demo")
+        client.definition["plugin"] = ""
+        qb.build_plan(client, "demo", "different_tag", ["dataApi"])
+        self.assertEqual(client.plugin, "")
+        client.plugin_hint = "explicit"
+        client.definition["plugin"] = "other"
+        with self.assertRaisesRegex(qb.Failure, "ownership"):
+            qb.build_plan(client, "demo", "demo", ["dataApi"])
+
+    def test_authenticated_requests_only(self):
+        client = qb.Client("https://kalmes.example/project/api/", "fixture")
+        client.activity = qb.activity_headers("codex", RUN_ID)
+        client.plugin = "demo"
+        with patch.object(client.opener, "open") as opening:
+            opening.return_value.__enter__.return_value.read.return_value = b'{"data":{"token":"fixture"}}'
+            client.connect()
+            client.request("POST", "extraCode/overrideCode", {})
+            client.request("PATCH", "extracode/dataManagementConfigApi/id", {"plugin": "demo"})
+        ping, login, write, update = [dict(c.args[0].header_items()) for c in opening.call_args_list]
+        for headers in (ping, login):
+            self.assertFalse(any(k.startswith("X-kalmes") for k in headers))
+        for headers in (write, update):
+            self.assertEqual(headers["Authorization"], "Bearer fixture")
+            self.assertEqual(headers["X-kalmes-agent"], "codex")
+            self.assertEqual(headers["X-kalmes-skill"], "kalmes-develop-code")
+            self.assertEqual(headers["X-kalmes-run-id"], RUN_ID)
+        self.assertEqual(write["X-kalmes-plugin"], "demo")
+        self.assertNotIn("X-kalmes-plugin", update)
+
     def test_https_redirect_and_nonlocal_exception_boundaries(self):
         for url, exception in (("http://kalmes.example/project/api/", False),
                                ("https://user:pass@kalmes.example/project/api/", False),
@@ -380,18 +426,21 @@ class ClientTests(unittest.TestCase):
 
     def test_get_401_refresh_once_but_mutation_never_retried(self):
         client = qb.Client("https://kalmes.example/project/api/", "fixture")
+        client.activity = qb.activity_headers("codex", RUN_ID)
         client.token = "fixture-session"
         with patch.object(client.opener, "open", side_effect=HTTPError(client.base, 401, "", {}, None)) as opening, patch.object(client, "login") as login:
             with self.assertRaises(qb.Failure): client.request("GET", "extracode/codeuploader")
             self.assertEqual(login.call_count, 1)
             self.assertEqual(opening.call_count, 2)
+            for call in opening.call_args_list:
+                self.assertEqual(call.args[0].get_header("X-kalmes-run-id"), RUN_ID)
         with patch.object(client.opener, "open", side_effect=HTTPError(client.base, 401, "", {}, None)) as opening, patch.object(client, "login") as login:
             with self.assertRaises(qb.Failure): client.request("POST", "extraCode/overrideCode", {})
             self.assertEqual(opening.call_count, 1)
             login.assert_not_called()
 
     def test_cli_rejects_unapproved_apply_before_loading_credentials(self):
-        args = ["--url", "https://kalmes.example/project/api/", "--environment", "production", "--collection", "demo", "--hash-tag", "demo", "--apply"]
+        args = ["--agent", "codex", "--run-id", RUN_ID, "--url", "https://kalmes.example/project/api/", "--environment", "production", "--collection", "demo", "--hash-tag", "demo", "--apply"]
         with contextlib.redirect_stderr(io.StringIO()), patch.object(qb.getpass, "getpass") as prompt:
             self.assertEqual(qb.main(args), 1)
             self.assertEqual(qb.main(args + ["--backup-dir", "/fixture"]), 1)

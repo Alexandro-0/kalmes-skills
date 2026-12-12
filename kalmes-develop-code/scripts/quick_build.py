@@ -18,7 +18,8 @@ import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.error import HTTPError, URLError
-from urllib.parse import urlencode, urlsplit
+from urllib.parse import quote, urlencode, urlsplit
+from uuid import UUID
 from urllib.request import HTTPRedirectHandler, HTTPSHandler, Request, build_opener
 
 
@@ -205,6 +206,30 @@ def reject_credentials(source):
         raise Failure("Source may contain credentials; review it before backup or generation")
 
 
+def add_activity_arguments(parser):
+    parser.add_argument("--agent", required=True, help="Actual agent name")
+    parser.add_argument("--run-id", required=True, help="Task UUID shared across preview and apply")
+
+
+def activity_headers(agent, run_id):
+    if not agent or not re.fullmatch(r"[\w. /:@+\-]{1,160}", agent) or not agent.strip():
+        raise Failure("Provide a valid --agent identifier")
+    try:
+        task = UUID(run_id or "")
+    except ValueError:
+        raise Failure("Provide the task UUID with --run-id") from None
+    return {"X-Kalmes-Agent": quote(agent.strip(), safe=""),
+            "X-Kalmes-Skill": "kalmes-develop-code", "X-Kalmes-Run-Id": str(task)}
+
+
+def plugin_label(plugin):
+    if not plugin:
+        return ""
+    if not isinstance(plugin, str) or not re.fullmatch(r"[\w. /:@+\-]{1,160}", plugin) or not plugin.strip():
+        raise Failure("Invalid activity plugin identifier")
+    return quote(plugin.strip(), safe="")
+
+
 class Client:
     def __init__(self, base, api_key, allow_local_self_signed=False):
         parsed = urlsplit(base)
@@ -221,6 +246,8 @@ class Client:
                 raise Failure("The self-signed exception is restricted to loopback hosts")
             context = ssl._create_unverified_context()
         self.opener = build_opener(NoRedirect(), HTTPSHandler(context=context))
+        self.activity = {}
+        self.plugin_hint = self.plugin = ""
         self.api_key = api_key
         self.token = ""
 
@@ -247,6 +274,11 @@ class Client:
         if authenticated:
             if not self.token:
                 raise Failure("An authenticated session is required")
+            if not self.activity:
+                raise Failure("Missing task attribution")
+            headers.update(self.activity)
+            if self.plugin and not (isinstance(body, dict) and body.get("plugin")):
+                headers["X-Kalmes-Plugin"] = self.plugin
             headers["Authorization"] = "Bearer " + self.token
         if body is not None:
             headers["Content-Type"] = "application/json"
@@ -350,6 +382,7 @@ def build_plan(client, collection, canonical, outputs, definition_override=None)
         raise Failure("Select at least one supported output")
     # Always deploy APIs before pages, regardless of CLI argument ordering.
     outputs = [kind for kind in ("dataApi", "dataHistoryApi", "dataPage", "dataHistoryPage") if kind in outputs]
+    client.plugin = client.plugin_hint
     if definition_override is None:
         definitions = records(client.request("GET", "extracode/dataManagementConfigApi?" + urlencode({"collectionName": collection})))
         definitions = [r for r in definitions if r.get("collectionName") == collection]
@@ -359,6 +392,10 @@ def build_plan(client, collection, canonical, outputs, definition_override=None)
     if len(definitions) != 1:
         raise Failure("Expected exactly one existing collection definition")
     definition = definitions[0]
+    owner = plugin_label(definition.get("plugin"))
+    if client.plugin and owner and client.plugin != owner:
+        raise Failure("Activity plugin does not match collection ownership")
+    client.plugin = owner or client.plugin
     if definition.get("type") != "dataflow" or definition.get("parentWorkflow") or definition.get("childrenProcedure") or any(c.get("type") in {"sheet", "redirect"} for c in definition.get("columns", [])):
         raise Failure("Quick build supports a standalone dataflow only; use the existing development workflow for relationships")
     language_pack, language_changes = prepare_language_pack(definition.get("languagePack"))
@@ -580,6 +617,8 @@ def apply_plan(client, collection, plans, backup_dir, overwrite=False):
 
 def parser():
     p = argparse.ArgumentParser(description=__doc__)
+    add_activity_arguments(p)
+    p.add_argument("--plugin", help="Known plugin code for the initial collection lookup")
     p.add_argument("--url", required=True, help="HTTPS API root ending in /<project>/api/")
     p.add_argument("--environment", required=True, choices=("development", "test", "staging", "production"))
     p.add_argument("--collection", required=True)
@@ -604,11 +643,15 @@ def main(argv=None):
             raise Failure("Production writes require explicit user authorization and --production-approved")
         if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", args.api_key_env):
             raise Failure("Invalid API key environment variable name")
+        activity = activity_headers(args.agent, args.run_id)
+        plugin = plugin_label(args.plugin)
         key = os.environ.get(args.api_key_env) or getpass.getpass("Kalmes API key (hidden): ")
         if not key:
             raise Failure("An API key is required")
         client = Client(args.url, key, args.allow_local_self_signed)
         key = None
+        client.activity = activity
+        client.plugin_hint = client.plugin = plugin
         client.connect()
         definition, plans = build_plan(client, args.collection, args.hash_tag, list(dict.fromkeys(args.outputs)))
         result = public_plan(args.collection, definition, plans)
