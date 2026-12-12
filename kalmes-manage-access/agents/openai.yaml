@@ -1,4 +1,4 @@
 interface:
   display_name: "Kalmes Access Manager"
-  short_description: "Manage users, roles, and page permissions"
+  short_description: "Manage users, roles, Permission Sets and page access"
   default_prompt: "Use $kalmes-manage-access to configure Kalmes users, roles, and permissions."

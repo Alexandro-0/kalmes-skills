@@ -94,7 +94,7 @@ This allows Kalmes-related knowledge to remain:
 
 | Skill                                                | Purpose                                                                                                  |
 | ---------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| [`kalmes-manage-access`](./kalmes-manage-access)     | Manage Kalmes users, roles, permissions, menu restrictions, action restrictions, and page access.        |
+| [`kalmes-manage-access`](./kalmes-manage-access)     | Manage users, roles, Permission Sets (Kalmes 2.1.3+), menu restrictions and page access.        |
 | [`kalmes-manage-subtasks`](./kalmes-manage-subtasks) | Create, inspect, execute, and monitor Kalmes internal Agent Sub Task queues.                             |
 | [`kalmes-send-email`](./kalmes-send-email)           | Send HTML email through Kalmes and configure or troubleshoot the Kalmes email integration when required. |
 

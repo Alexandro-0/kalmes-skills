@@ -41,6 +41,10 @@ Consult [references/code-api.md](references/code-api.md) for the relevant source
 
 Use `flat=true` as the standard release layout for new plugins, with plugin-prefixed filenames for every entry point and helper. For portable plugins or folder/routing changes, read `$kalmes-transfer-plugin` -> `references/deployment-routing.md`. Resolve HTML and API locations explicitly, pass only the required verified folder selector, and keep cross-folder dependencies distinct. Development source location and destination package layout can differ.
 
+## Application permissions
+
+Permission Sets (權限集) require **Kalmes 2.1.3 or later**. Verify the target version with `GET {BASE}ping` before using them. If older or unknown, report the compatibility gap and keep protected operations denied. For assignment and action codes consult `$kalmes-manage-access` → `references/access-api.md`. For authenticated Extra Code use the [action check example](references/code-api.md#permission-sets). Keep existing role and ownership checks.
+
 ## Required Python API import path
 
 Every Python Extra Code item of type `API` must include this setup at module scope, before importing any Kalmes Extra Code modules, even if the API currently uses none.

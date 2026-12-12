@@ -1,6 +1,6 @@
 ---
 name: kalmes-manage-access
-description: Manage Kalmes users, built-in and custom roles, account role assignments, menu category denial, action/path denial, and embedded-page roles. Use when creating or changing users, assigning roles, restricting a Kalmes feature, reviewing permissions, resetting a user password, or validating allowed and denied access.
+description: Manage Kalmes users, built-in and custom roles, account role assignments, Permission Sets (權限集, Kalmes 2.1.3+), menu category denial, action/path denial, and embedded-page roles. Use when creating or changing users, assigning roles, restricting a Kalmes feature, reviewing permissions, resetting a user password, or validating allowed and denied access.
 ---
 
 # Manage Kalmes Access
@@ -17,6 +17,10 @@ Account creation, role elevation, password reset, account deletion, and global l
 
 Read [references/access-api.md](references/access-api.md).
 
+## Permission Sets (Kalmes 2.1.3 or later)
+
+Before configuring or using Permission Sets, verify the target version in the [access API guide](references/access-api.md#permission-sets). If older or unverified, stop only the Permission Sets work. Keep one role per account. Treat assignment changes and edits to shared action grants as sensitive. Confirm explicit intent, affected accounts and the action changes before writing. Preserve unrelated grants and verify both allowed and denied actions.
+
 ## Access workflow
 
 1. Verify the acting role for the requested operation without exposing tokens.
@@ -30,8 +34,8 @@ Read [references/access-api.md](references/access-api.md).
 
 ## Prohibited shortcuts
 
-- Do not create arbitrary elevated accounts through the currently public `register` route without an authenticated administrative workflow and explicit request.
-- Do not call `force-delete-account` as a routine delete; current code exposes it too broadly and performs a hard delete.
+- Do not create arbitrary elevated accounts through the `register` route without an authenticated administrative workflow and explicit request.
+- Do not call `force-delete-account` as a routine delete; it performs a hard delete.
 - Do not reveal account lists, roles, or password state beyond the requested administrative scope.
 - Do not downgrade the only recovery administrator without a confirmed recovery path.
 

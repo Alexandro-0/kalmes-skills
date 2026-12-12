@@ -124,6 +124,43 @@ def customize_authorization(method, query_param, data, header, resource_id=None)
 
 The handler loads code dynamically and may use the hook to permit or deny. Implement explicit allow/deny logic and test it. Validate `method`, payload, IDs, role/ownership, and exception behavior inside the module.
 
+## Permission Sets
+
+**Kalmes 2.1.3 or later only.** Verify the target version via `GET {BASE}ping` before integrating. Use the authenticated `uid` supplied by the runtime. Never use an account ID from the request body to identify the caller. Use stable action codes defined through `$kalmes-manage-access`.
+
+This GET example returns the caller's assigned set codes and a UI flag. A missing assignment list defaults to empty. The password login response also includes `data.user.permission_sets` with the standard account hook. Login data may become stale.
+
+```python
+import sys
+sys.path.append('./extraCode')
+
+import AccountManager
+import Controller
+
+
+def invoke(method, query_param, data, header, resource_id=None, uid=None):
+    if not uid:
+        return 401, {"message": "Unauthorized"}
+    if method != "GET":
+        return 405, {"message": "Method not allowed"}
+    code, result = Controller.get_primary("account", uid, {}, uid, header)
+    if code != 200 or not result.get("data"):
+        return 403, {"message": "Account unavailable"}
+    return 200, {"message": "success", "data": {
+        "permission_sets": result["data"].get("permission_sets") or [],
+        "can_approve": AccountManager.has_permission(uid, "quality.approve")
+    }}
+```
+
+In the actual approval handler, after authentication and existing role and record checks, enforce the action again before the write.
+
+```python
+if not AccountManager.has_permission(uid, "quality.approve"):
+    return 403, {"message": "Forbidden"}
+```
+
+The helper reads current assignments and definitions. Any matching set grants the action. Keep the action constant on the server. Never trust a client flag or a hidden button. Registering a code does not automatically protect an existing endpoint.
+
 ## HTML
 
 ```text

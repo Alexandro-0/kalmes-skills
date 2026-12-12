@@ -94,7 +94,7 @@ kalmes-build-software
 
 | Skill                                                | 用途                                                                                      |
 | ---------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| [`kalmes-manage-access`](./kalmes-manage-access)     | 管理 Kalmes User、Role、Permission、Menu Restriction、Action Restriction 與 Page Access。 |
+| [`kalmes-manage-access`](./kalmes-manage-access)     | 管理帳號、角色、權限集（Permission Sets，需 Kalmes 2.1.3 以上）、選單限制與頁面存取。 |
 | [`kalmes-manage-subtasks`](./kalmes-manage-subtasks) | 建立、檢視、執行與監控 Kalmes 內部 Agent Sub Task Queue。                                 |
 | [`kalmes-send-email`](./kalmes-send-email)           | 透過 Kalmes 寄送 HTML Email，並在需要時設定或排查 Kalmes Email Integration。              |
 
