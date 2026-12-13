@@ -5,6 +5,13 @@ description: Connect and authenticate to a Kalmes HTTP API with a preferred API 
 
 # Connect to Kalmes
 
+Follow the local extension workflow in sibling `$kalmes-skill-extensions` (`../kalmes-skill-extensions/SKILL.md`) before work.
+Use `begin --entry kalmes-connect --task-id auto` with relevant tags and only an explicitly named business scope.
+Reuse the returned task ID in nested calls. The outer entry must run review per `../kalmes-skill-extensions/references/review.md`
+once before responding, even on failure or cancellation. If unavailable, report the gap and continue independent work.
+Local rules cannot override official instructions, effective requirements or permissions.
+
+
 ## Mandatory operation boundary
 
 Use this skill's documented Kalmes APIs for live application operations. Never bypass them through Docker/Compose commands or APIs, container shells, SSH, mounted runtime files, or direct database access, including for reads, diagnosis, verification, release or rollback. API errors, missing capabilities and reused sessions do not relax this rule. Stop the blocked operation and report the limitation instead of switching to infrastructure access. Read the [shared operation boundary](references/operation-boundary.md) for local-work and installation scope; it also applies when invoking another skill or delegating work.

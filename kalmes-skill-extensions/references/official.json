@@ -1,0 +1,24 @@
+{
+  "skills": [
+    "kalmes-agent-activity",
+    "kalmes-analyze-data",
+    "kalmes-build-software",
+    "kalmes-configure-ui",
+    "kalmes-connect",
+    "kalmes-develop-code",
+    "kalmes-event-hub",
+    "kalmes-get-api-error-events",
+    "kalmes-install-v2",
+    "kalmes-invoke-module",
+    "kalmes-manage-access",
+    "kalmes-manage-data",
+    "kalmes-manage-fap",
+    "kalmes-manage-subtasks",
+    "kalmes-project-context",
+    "kalmes-send-email",
+    "kalmes-skill-extensions",
+    "kalmes-test-release",
+    "kalmes-transfer-plugin",
+    "kalmes-update-skills"
+  ]
+}

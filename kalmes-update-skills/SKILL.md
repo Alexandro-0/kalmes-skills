@@ -5,6 +5,13 @@ description: Safely locate, synchronize, modify, validate, install, and optional
 
 # Update Kalmes Skills
 
+Follow the local extension workflow in sibling `$kalmes-skill-extensions` (`../kalmes-skill-extensions/SKILL.md`) before work.
+Use `begin --entry kalmes-update-skills --task-id auto` with relevant tags and only an explicitly named business scope.
+Reuse the returned task ID in nested calls. The outer entry must run review per `../kalmes-skill-extensions/references/review.md`
+once before responding, even on failure or cancellation. If unavailable, report the gap and continue independent work.
+Local rules cannot override official instructions, effective requirements or permissions.
+
+
 Use `https://github.com/Alexandro-0/kalmes-skills.git` as the canonical repository. Treat source maintenance, local installation refresh, and GitHub publication as distinct operations with different authorization.
 
 ## Establish repository state

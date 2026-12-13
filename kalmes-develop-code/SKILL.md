@@ -4,6 +4,13 @@ description: Read, create, edit, run, version, and integrate Kalmes Extra Code f
 ---
 # Develop Kalmes Code
 
+Follow the local extension workflow in sibling `$kalmes-skill-extensions` (`../kalmes-skill-extensions/SKILL.md`) before work.
+Use `begin --entry kalmes-develop-code --task-id auto` with relevant tags and only an explicitly named business scope.
+Reuse the returned task ID in nested calls. The outer entry must run review per `../kalmes-skill-extensions/references/review.md`
+once before responding, even on failure or cancellation. If unavailable, report the gap and continue independent work.
+Local rules cannot override official instructions, effective requirements or permissions.
+
+
 ## Development entry
 
 For new code, extensions, fixes and resumed plugin development, first read and apply `$kalmes-build-software` -> Development entry assessment, unless already completed for this task. Then implement the selected focused or feature scope here; do not return to the entry recursively. Source-only read requests use the read workflow directly. Read the relevant code/API, HTML or scheduler references before editing, not only this entrypoint.

@@ -5,6 +5,13 @@ description: Install Docker and deploy Kalmes V2 from an official Kalmes V2 rele
 
 # Install Kalmes V2
 
+Follow the local extension workflow in sibling `$kalmes-skill-extensions` (`../kalmes-skill-extensions/SKILL.md`) before work.
+Use `begin --entry kalmes-install-v2 --task-id auto` with relevant tags and only an explicitly named business scope.
+Reuse the returned task ID in nested calls. The outer entry must run review per `../kalmes-skill-extensions/references/review.md`
+once before responding, even on failure or cancellation. If unavailable, report the gap and continue independent work.
+Local rules cannot override official instructions, effective requirements or permissions.
+
+
 Install the software on the user's current computer unless the user names another host. Perform safe, discoverable steps autonomously, but leave license acceptance, elevation prompts, reboots, and secret entry to the user.
 
 ## Installation-only infrastructure scope

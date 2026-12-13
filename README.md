@@ -109,6 +109,7 @@ This allows Kalmes-related knowledge to remain:
 
 | Skill                                            | Purpose                                                                                                      |
 | ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
+| [`kalmes-skill-extensions`](./kalmes-skill-extensions) | Local rules, business scopes, review, sharing, backups and diagnostics. |
 | [`kalmes-update-skills`](./kalmes-update-skills) | Safely synchronize, edit, validate, install, and explicitly publish the canonical Kalmes Skills repository. |
 
 ---
@@ -189,6 +190,8 @@ This allows a Skill to provide metadata for supported agent environments without
 ---
 
 # Installation
+
+Install all 20 official folders as siblings. Partial installations need kalmes-skill-extensions for automatic loading and review. Preserve old customizations separately before replacing official folders. Local data lives in `~/Kalmes/skills`. Set `KALMES_SKILLS_HOME` to its parent for a custom location. See [operations](kalmes-skill-extensions/references/operations.md) and [verification](kalmes-skill-extensions/references/verification.md).
 
 There are several ways to install Kalmes Skills depending on how you intend to use them.
 

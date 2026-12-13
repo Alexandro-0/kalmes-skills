@@ -1,0 +1,4 @@
+interface:
+  display_name: "Kalmes 本機技能擴充"
+  short_description: "Manage local rules, versions and trusted Kalmes skill packages"
+  default_prompt: "Use $kalmes-skill-extensions to inspect my local Kalmes skills and explain which rules apply."

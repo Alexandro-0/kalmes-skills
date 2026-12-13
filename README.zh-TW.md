@@ -109,6 +109,7 @@ kalmes-build-software
 
 | Skill                                            | 用途                                                                                          |
 | ------------------------------------------------ | --------------------------------------------------------------------------------------------- |
+| [`kalmes-skill-extensions`](./kalmes-skill-extensions) | 本機規則、業務範圍、回顧、分享、備份與診斷。 |
 | [`kalmes-update-skills`](./kalmes-update-skills) | 安全地同步、編輯、驗證、安裝，並在明確授權後發布 canonical Kalmes Skills Repository。        |
 
 ---
@@ -196,6 +197,8 @@ agents/
 ---
 
 # 安裝方式
+
+本機擴充請將 20 個官方目錄同層安裝。選裝時也需 kalmes-skill-extensions 才能自動載入與回顧。先將舊客製另存，之後只替換官方目錄。預設資料放在 `~/Kalmes/skills`，可用 `KALMES_SKILLS_HOME` 指定父目錄。請參閱[安裝與更新](kalmes-skill-extensions/references/operations.md)及[驗收](kalmes-skill-extensions/references/verification.md)。
 
 依照不同使用情境，可以使用以下方式安裝 Kalmes Skills。
 

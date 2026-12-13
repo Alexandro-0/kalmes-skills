@@ -95,6 +95,12 @@ First determine whether the installed skills directory is itself the canonical G
 
 For a Git clone, use the synchronization decision table and validate after fast-forwarding.
 
+For copied skills, use kalmes-skill-extensions/references/official.json as the release inventory.
+Keep KALMES_SKILLS_HOME and its skills directory outside the installation. Run doctor before
+and after replacement, compare missing_official and official_changes before reindexing.
+Preserve legacy edits separately and migrate only reviewed rules into owned packages.
+When changing entry points update the inventory and run the extension release tests.
+
 For copied skills:
 
 1. Validate the canonical source clone.
