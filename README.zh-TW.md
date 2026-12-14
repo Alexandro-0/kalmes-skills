@@ -1,5 +1,7 @@
 # Kalmes Skills
 
+[官方 Kalmes Skills](https://github.com/Alexandro-0/kalmes-skills) 使用 Agent 原生檔案能力，無須額外安裝 Python、Node.js 或其他工具。平台與 Skills 各自需要使用者本次明確要求才能更新。詳見[更新授權](kalmes-skill-extensions/references/update-policy.md)。
+
 [English](./README.md) | [繁體中文](./README.zh-TW.md)
 
 一套提供 AI Coding Agent（例如 OpenAI Codex）使用的 **Kalmes Agent Skills**。
@@ -65,7 +67,7 @@ kalmes-build-software
 
 ## Connection & API
 
-**相容性：** `kalmes-agent-activity` 與共用活動追蹤整合必須搭配 **Kalmes 2.1.0 或更新版本** 才能正確使用。本機自動收集目前需要 Windows、Python 3.10+ 與 Git，不依賴 Codex 或 hooks。
+**相容性：** `kalmes-agent-activity` 與共用活動追蹤整合必須搭配 **Kalmes 2.1.0 或更新版本** 才能正確使用。選用的獨立活動收集器使用既有 Windows、Python 與 Git 環境。一般 Skills 使用與學習不需啟用收集器。
 
 | Skill                                            | 用途                                                                     |
 | ------------------------------------------------ | ------------------------------------------------------------------------ |

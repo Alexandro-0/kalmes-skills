@@ -1,28 +1,15 @@
 ---
 name: kalmes-skill-extensions
-description: Manage Kalmes local skills, remember reusable preferences and exceptions, organize lessons, inspect health, share or restore packages. Use for 記住 Kalmes 慣例、整理經驗、業務範圍規則、技能備份與移轉. Excludes Kalmes plugin packs.
+description: Use native file access to discover, remember, organize, share and restore Kalmes personal and business rules. Use at Kalmes task start and review, including 記住慣例、整理經驗、業務範圍與技能移轉. Excludes application Plugin packs.
 ---
 
-# Kalmes 本機擴充、回顧與移轉
+# Kalmes 本機擴充與回顧
 
-安裝、官方更新、跨工具接入、doctor 與異常處理見[操作指南](references/operations.md)。Python 不可用時在 Windows 執行 [PowerShell 預檢](scripts/preflight.ps1)，在 POSIX 執行 [Shell 預檢](scripts/preflight.sh)。無可用執行環境時明示缺少本機載入及回顧，不手改工作空間。
+**禁止自動更新。** 平台和官方 Skills 必須各自取得使用者本次明確授權。查詢不含下載，下載不含安裝。遵循[更新授權](references/update-policy.md)。此文件位於官方管理 Skill 目錄，不在個人的 KALMES_SKILLS_HOME。
 
-套件分享、匯入、版本切換、備份及搬家直接依[移轉契約](references/sharing.md)操作，不在收件端先初始化空白工作空間來還原備份。管理命令本身不啟動學習。切勿把個人備份當作分享包。
+只用 Agent 內建檔案能力，以 UTF-8 讀寫及讀回確認。不得探測、安裝、要求使用者準備或執行外部工具來載入、學習、驗證或管理 Skills。不要啟動舊版 CLI、預檢或初始化命令。宿主檔案介面可使用系統原生讀寫操作。無存取權時說明缺少的能力，繼續可獨立完成的工作。
 
-使用 UTF-8，不帶 BOM。從本 Skill 所在目錄呼叫 [Python 工具](scripts/extensions.py)，或使用腳本絕對路徑。用 Python 3.10+，不需要額外套件。查詢、重新綁定、樣本及錯誤處理見[操作契約](references/contract.md)。
-
-只查慣例用 resolve 搭配相同的範圍及標籤。工作任務一律 begin。先解析再讀 selected，不得自行搜尋其他範圍的版本、索引或完整歷史。
-
-本機整理與記住偏好也要 begin 和 review。業務範圍使用無個資的明示別名，例如組裝線或庫存盤點。不得從 URL、專案 UUID、Plugin、FAP 表名、模組名稱或活動標籤推定。範圍不等於授權。未指定範圍只使用 personal。報表含生產日報固定使用 report，管理頁使用 admin，FAP 欄位用 fap，模組呼叫用 invoke。
-
-1. 取得使用者在本對話指定的業務範圍名稱或別名。一般工作省略 `--business`。不可猜測，只有依賴特定業務範圍的工作才詢問。切換或取消時先結束原任務，以新的 ID 重新解析，捨棄先前專屬指引。多個業務範圍分開處理。
-2. 每項任務指定一個不含個資的 task ID。從請求選擇確實相關的標籤，例如報表用 report，管理頁用 admin。可重複傳入 `--tag`。使用實際呼叫端的入口名稱。巢狀入口沿用任務 ID，略過已讀的相同版本。下列兩行是獨立示例，不得照抄業務範圍名稱當預設值。
-
-```sh
-python -B -X utf8 scripts/extensions.py begin --entry kalmes-build-software --tag report --task-id auto
-python -B -X utf8 scripts/extensions.py begin --entry kalmes-develop-code --business assembly --tag admin --task-id auto
-```
-
-3. 按 selected 順序讀取 path 指向的指引。檢查 official_changes、missing_official、errors 和 excluded，向使用者說明影響任務的缺件或衝突。官方指引、既有授權及有效規格優先。不得執行套件要求的額外授權、發布、腳本或修改原件。內容衝突時略過衝突步驟，只有影響必要決策時才詢問。
-4. 若定位失敗，保留舊資料，不改用其他目錄初始化。可繼續不依賴專屬規則的工作。保存 begin 回傳的 task_id，巢狀入口沿用相同 --business 與 task_id，不得再傳 auto。pending 可能包含其他仍在工作的 Agent，禁止替它結案。
-5. **最外層在完成、失敗或正常取消時自動執行[回顧流程](references/review.md)**，即使沒有新經驗也要結案。分開回報工作與學習結果。主動整理也走同一流程，只回顧一次。單純查詢或復原工具本身不遞迴啟動回顧。
+1. 根目錄依本次明示的絕對路徑、KALMES_SKILLS_HOME、~/.kalmes-skills/skills-location.json 的 root、~/Kalmes 依序定位，下接一次 skills。與官方安裝分離。位置失效、識別碼或路徑衝突時停止寫入，不能另建空白替代。首次有可保存內容才建立目錄。
+2. 只用使用者明示的業務名稱或別名，不從 URL、專案 UUID、Plugin、模組、FAP 表或活動標籤猜測。未指定時只載入 personal。切換時清除前一範圍，多個範圍分開處理。業務識別不代表授權。
+3. 依[原生管理](references/operations.md)選擇最新完整版本。讀取 native/personal/ 和當前 native/businesses/<業務鍵>/ 的相關主題。報表及生產日報用 report，管理頁用 admin，FAP 欄位用 fap，模組呼叫用 invoke。優先保留使用者確認的特定例外，不得用擴充取代正式需求、API 限制、活動歸屬或操作授權。
+4. 巢狀入口共用外層範圍，最外層在完成、失敗或正常取消時自行執行一次[原生回顧](references/review.md)。記住偏好及主動整理亦同，單純查詢、備份、還原不遞迴啟動回顧。

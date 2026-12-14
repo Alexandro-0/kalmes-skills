@@ -5,11 +5,10 @@ description: Configure automatic local file tracking and synchronization, label 
 
 # Kalmes Agent Activity
 
-Follow the local extension workflow in sibling `$kalmes-skill-extensions` (`../kalmes-skill-extensions/SKILL.md`) before work.
-Use `begin --entry kalmes-agent-activity --task-id auto` with relevant tags and only an explicitly named business scope.
-Reuse the returned task ID in nested calls. The outer entry must run review per `../kalmes-skill-extensions/references/review.md`
-once before responding, even on failure or cancellation. If unavailable, report the gap and continue independent work.
-Local rules cannot override official instructions, effective requirements or permissions.
+**禁止自動更新。** Kalmes 平台與官方 Skills 各自需要本次明確授權。查詢不含下載，下載不含安裝。遵守同層 `../kalmes-skill-extensions/references/update-policy.md`。
+Use the native file workflow in sibling `$kalmes-skill-extensions` (`../kalmes-skill-extensions/SKILL.md`) with only the explicitly named business scope.
+Nested calls share that scope. The outermost entry performs review per `../kalmes-skill-extensions/references/review.md` once.
+Never install or request Python, Node.js or other tools for Skills. Preserve official requirements and permissions.
 
 
 ## Mandatory operation boundary
@@ -22,8 +21,8 @@ Read the shared activity contract in `$kalmes-connect` → `references/agent-act
 
 ## Enable automatic local tracking
 
-1. Resolve the user's intended Kalmes URL, authenticated account and Git checkout. Reuse an authorized session through `$kalmes-connect`. Check `GET agent-activities/capabilities`: require `protocol_version: 1` and `scoped_collectors: true`. A 404 or unsupported capability requires upgrading to Kalmes 2.1.0+; 401/403 require resolving authentication/permissions.
-2. Locate `tools/agent_activity.py`, `agent_activity_auto.py` and `activity_credentials.py` in the Kalmes 2.1.0+ source checkout. The collector can track another Git repository through `--repo`. Require Python 3.10+, Git and Windows for the current automatic-startup/credential-store implementation. Do not claim these Windows integrations work on another OS.
+1. Resolve the user's intended Kalmes URL, authenticated account and Git checkout. Reuse an authorized session through `$kalmes-connect`. Check `GET agent-activities/capabilities`: require `protocol_version: 1` and `scoped_collectors: true`. For a 404 or unsupported capability, report the version limitation and stop collector setup without upgrading; 401/403 require resolving authentication/permissions.
+2. Locate `tools/agent_activity.py`, `agent_activity_auto.py` and `activity_credentials.py` in the Kalmes 2.1.0+ source checkout. The collector can track another Git repository through `--repo`. Only use the optional collector when its Windows, Python 3.10+ and Git environment already exists. Otherwise skip collector setup, report the limitation and retain supported API attribution. Never request software installation. Do not claim these Windows integrations work on another OS.
 3. Inspect `auto-status --repo <checkout>` first. If enabled and healthy, reuse the configuration. For an authorized setup, run `enable-auto --repo <checkout> --base-url <confirmed-api-url>` with a bootstrap JWT only in the short-lived process environment `KALMES_TOKEN`. Use `--ca-file <trusted-ca-file>` when a known development CA is needed; keep certificate and hostname verification enabled.
 4. Pairing stores only a revocable, project-bound upload credential in Windows Credential Manager, registers a current-user Windows logon command and starts one hidden worker. Do not persist passwords, ordinary JWTs or API keys. Remove bootstrap variables afterwards. No agent-specific hook, transcript parser or manual scan/sync loop is required.
 5. Verify `running`, `startup`, `health`, and pending counts. Observe the next authorized edit reaching the activity API/UI. If a separate test edit is needed, use an isolated disposable file, verify create/update/delete and remove the file. Never modify production application data merely to test tracking.

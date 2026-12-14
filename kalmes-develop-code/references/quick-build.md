@@ -2,6 +2,8 @@
 
 ## Use and boundaries
 
+The command lines below are maintainer examples only. Use the documented Kalmes APIs with the host's native secure request capabilities and all stated validation gates. Never install dependencies. Stop before writes if the equivalent checks or backup cannot be completed.
+
 Use ordinary intent, not an exact trigger phrase. Examples: 「幫我簡單做一個設備清單，可以新增修改並查歷史」「先初步弄一版讓我驗證」「用最快的方法做個基礎」, or “make a simple first version.” Fit the requirement to existing Builder templates before choosing this mode. A dashboard, approval flow or external integration does not become a basic data form merely because the user says “quick.”
 
 The shared flow supports **one standalone `dataflow` collection** with standard CRUD and history, at an HTTPS `/<project>/api/` URL with one project path segment. Additional proxy prefixes require deployment-specific review. It rejects parent/child workflows, sheet/redirect fields, source-folder targets, retired/ambiguous filenames and conflicting ownership tags. Those remain available through the existing development workflow. Column types and field permissions still come from the FAP definition; inspect their behavior before claiming support for a particular field or role. `quick_feature.py` creates a missing planned definition and the four standard programs. `quick_build.py` generates programs for an existing definition. Neither creates users, roles, menus, embedded-page registrations, test records or a production release.

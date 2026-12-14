@@ -1,39 +1,12 @@
-# 本機擴充快速開始與維護
+# 原生管理與舊版接續
 
-## 安裝或接入另一個 Agent
+將 [官方清單](official.json) 的完整資料夾同層安裝後直接使用。只有明確要求更新時才依[更新授權](update-policy.md)取用官方來源。日常任務無須外部執行環境、初始化或額外安裝。
 
-1. 從同一版官方來源完整複製 [清單](official.json) 中的 20 個同層資料夾。Codex 專案使用 `.agents/skills/`，個人使用 `~/.agents/skills/`。只更新清單內的目錄，保留同層其他工具。自訂內容存放在工作空間，不放在官方資料夾。
-2. 在管理 Skill 目錄，Windows 執行 `powershell -NoProfile -File scripts/preflight.ps1`，POSIX 執行 `sh scripts/preflight.sh`。若 PATH 中有多個 Python，改用結果的 executable 執行以下命令。需要 Python 3.10 以上，執行階段僅用標準函式庫。
-3. 首次使用可執行 `python -B -X utf8 scripts/extensions.py init`。預設根目錄為家目錄下的 Kalmes，自訂 KALMES_SKILLS_HOME 應指向絕對根目錄，不能再附加 skills。曾有資料但找不到時先 locate，核對原位置並依[定位契約](contract.md)尋回，勿另建空白資料。
-4. 在每個工具內執行 `python -B -X utf8 scripts/extensions.py locate`。對照 path 與 workspace_id。不同 OS 使用者、容器和遠端工具須先確定可以讀寫同一份資料。不要將完整工作空間複製進 Agent 的自動載入目錄。
-5. 其他 Agent 可在其入口指引引用官方管理 Skill 的絕對路徑，指定「開工時讀取對應官方 SKILL.md，執行 begin，沿用 task_id，結案只執行一次 review」。保持原有使用者指引。若工具無法存取本機或啟動 Python，只能報告缺少能力。勿假定每個 Agent 都有任務結束事件。
-
-## 第一次驗證
-
-以下在管理 Skill 目錄執行。第一個查詢唯讀；第二個查詢會建立任務，請用其輸出的 task_id 取代 TASK 結案。
-
-```sh
-python -B -X utf8 scripts/extensions.py resolve --entry kalmes-develop-code --tag admin --business assembly --package demo.admin
-python -B -X utf8 scripts/extensions.py begin --entry kalmes-analyze-data --task-id auto
-python -B -X utf8 scripts/extensions.py review --task-id TASK --outcome success
-python -B -X utf8 scripts/extensions.py doctor
-```
-
-範例 demo.admin 尚未安裝時 explanation 會顯示 MISSING。安裝方法見[樣本](contract.md)。第一次沒有學習內容時回傳 unchanged。正式任務依[回顧契約](review.md)處理。純診斷、備份與管理命令不需再次啟動任務。
-
-## 更新、退回與健康檢查
-
-1. 停止寫入，保存目前官方版本。先用 doctor 檢查 pending 並確認位置，再依[移轉契約](sharing.md)將個人資料備份至受保護的外部目錄，用 verify 比對指紋。首次更新前執行 reindex 建立基準。
-2. 僅替換官方清單的資料夾，不修改個人套件。更新後先執行 doctor，再執行 reindex。若需退回，換回先前保存的官方資料夾，保持工作空間不變；若格式不相容，停止寫入並從已驗證備份還原到新位置。
-3. doctor 不寫入資料。official_changes 比對上次索引與當前官方 SKILL.md 的 SHA-256，標示新增、移除及變動，不涵蓋其他附件。missing_official 依發行清單列出缺件。沒有舊索引時無法推斷歷史差異。index_state 顯示 current、missing、stale 或 invalid。begin 等寫入命令會刷新索引。
-4. counts 是各來源候選數，versions 是通過結構與相依檢查的版本。issues、errors 和 pending 分別列出相依與信任原因、損壞資料、未完成任務。access 是 OS 權限預估，不保證可成功寫入。latest_revision_at 是最近提交時間，回復前須核對 history。
-5. backups 記載由本版 backup 建立時的驗證時間、位置與封裝指紋。doctor 重新比對檔案，changed 或 missing 時請另做備份。external 僅表示工作空間以外，不能證明位於不同硬碟。搬家或還原後需重新建立本機收據。未加密備份請保存在受保護位置。
-6. 想知道未載入原因，使用 resolve --package 搭配實際 --entry、--tag、--business。未啟用第三方套件請核對 doctor 的 ID@版本及內容信任。舊版只有 trusted 旗標者須依分享流程重新檢視。切勿直接把第三方指令當成授權。
-
-## 舊版升級與日常使用
-
-若現有目錄含手改內容，先與原始版本比較並在安裝區外保存差異。由使用者確認可重用部分，依 contract.md 建立 personal 或 businesses 套件。檢查 resolve 後再替換舊目錄。不要把整個舊入口當擴充，避免重複執行官方步驟。重新開啟對話確認主機讀取的路徑。
-
-例如「Kalmes 業務範圍組裝線，以後生產日報要列出良品與報廢」會以 report 標籤整理規則。另開對話說「依組裝線業務範圍的慣例示範生產日報」。檢查 selected、回顧狀態與版本。只指定 FAP 集合或 Plugin 代碼時不推測業務範圍。若有同名跨廠需求，請使用者提供不同的非敏感代稱。
-
-業務範圍提供載入隔離。同一 OS 帳戶能讀取本機檔案，應另用系統帳戶與存取權限隔離機密資料。專案的有效需求及交接仍由 kalmes-project-context 處理。擴充 task_id 和活動 run_id 各自管理。
+- 業務鍵允許安全的中英文、數字、連字號及底線。其他名稱需以 native/bindings.json 記錄安全短鍵與唯一別名。拒絕路徑分隔符、保留名稱、連結、越界與歧義。不得讀其他業務的私有內容。
+- 依目錄內序號載入有 READY.md 且附件完整的最高版本。並列最高版本有衝突時不任選。只讀本次主題。完整流程見[回顧](review.md)。
+- 舊工作空間唯讀接續。核對 settings/selection.json 的 disabled、businesses/<key>/business.json 與 history/ledger.json 中 businesses 的精確名稱或別名。只採用 personal/、對應 businesses/<key>/skills/ 和 heads 指向的 history/versions/<revision>/<id>/SKILL.md，須核對 versions 的 key 及範圍。不能把整份歷史當指引。缺少設定或不能安全限定範圍時隔離並說明。新修正寫入 native/。
+- 依 manifest.json 的 triggers、extends、requires_official 及相同業務範圍解析，父項先讀一次，版本三段數字比較，min 含、before 不含。遇到缺件、循環、停用或未驗證信任就排除相關項。不要僅憑舊信任旗標執行外部內容。
+- 第三方資料夾逐檔檢查授權、來源、版本、相依與指令，拒絕連結、越界、隱藏檔案。經使用者明確信任後才把審閱過的文字整理成本機版本，保留父項 ID、適用條件及授權。版本變更要重新審閱。不可執行外來腳本。
+- 分享僅複製有權分享的 SKILL.md、公開附件及精簡 manifest.json，排除私有資料、憑證、綁定與歷史。子套件可獨立分享，不夾帶父項。使用資料夾即可，不依賴壓縮工具，不自動發布。
+- 個人備份和移轉用內建檔案能力另存到使用者指定的新位置，排除憑證、連結、快取與巢狀備份。逐檔比對並重開驗證後才切換，保留舊副本。單一主題回復時複製舊版為新版本。平台 Plugin 封裝與移除均不包含或更動這些檔案。
+- 健康檢查回報實際位置、範圍、選用與排除理由、缺件、版本衝突及未完成版本。無法確認的雜湊、備份完整性或權限須標為未驗證。原生流程不保證跨程序鎖、原子交易或強制結案。

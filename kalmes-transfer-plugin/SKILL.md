@@ -5,11 +5,10 @@ description: Export Kalmes plugin components into a portable .tar pack and safel
 
 # Transfer Kalmes Plugin Packs
 
-Follow the local extension workflow in sibling `$kalmes-skill-extensions` (`../kalmes-skill-extensions/SKILL.md`) before work.
-Use `begin --entry kalmes-transfer-plugin --task-id auto` with relevant tags and only an explicitly named business scope.
-Reuse the returned task ID in nested calls. The outer entry must run review per `../kalmes-skill-extensions/references/review.md`
-once before responding, even on failure or cancellation. If unavailable, report the gap and continue independent work.
-Local rules cannot override official instructions, effective requirements or permissions.
+**禁止自動更新。** Kalmes 平台與官方 Skills 各自需要本次明確授權。查詢不含下載，下載不含安裝。遵守同層 `../kalmes-skill-extensions/references/update-policy.md`。
+Use the native file workflow in sibling `$kalmes-skill-extensions` (`../kalmes-skill-extensions/SKILL.md`) with only the explicitly named business scope.
+Nested calls share that scope. The outermost entry performs review per `../kalmes-skill-extensions/references/review.md` once.
+Never install or request Python, Node.js or other tools for Skills. Preserve official requirements and permissions.
 
 
 ## Mandatory operation boundary
@@ -46,11 +45,7 @@ A guide must give exact values, selections, options and counts for each page ste
 
 ## Preflight a plain tar
 
-Run the bundled inspector before any import and after every export:
-
-```text
-python scripts/inspect_plugin_tar.py <plugin.tar>
-```
+Before import and after export use the host's safe archive reading capability to perform every check below, following the bundled inspector contract. If verification is unavailable, stop before import or mark the export unverified. Do not request additional software.
 
 The inspector reads without extracting. Stop on an invalid archive, unsafe member, ambiguous plugin root, invalid UTF-8/JSON metadata, missing declared file, duplicate path, size-limit violation, or missing required metadata. Review shared-directory collision warnings, unknown code types, unlisted files, and packaged `Initial` modules. `flat=true` is the standard deployment mode, not a format defect.
 
@@ -68,7 +63,7 @@ For an encrypted pack, do not claim that plain-tar inspection passed. Verify its
    Read source pages via `GET event/overrdiePage` and associate them with selected HTML modules using their preview `target_url`. Require each associated `name_key` to equal its exact filename without the final `.py`. If mismatched, report it and repair only when in scope; do not silently export without that page. Record expected page keys independently of the exported metadata. The exporter reads config through its compatibility hook; do not assume `embeddedPageSettings` will automatically be included.
 4. Use explicit `flat=true` as the standard for new plugin releases. Prefix every code filename, including helpers, with a stable plugin-specific name and review shared-directory collisions. Use `flat=false` only for a documented need such as side-by-side code versions with verified destination routing; preserve existing packs during inspection rather than silently converting them. Keep `resources[].plugin` pointing to the actual source regardless of destination mode. Set `expose` independently and follow the deployment routing contract for page/API selectors.
 5. Submit the manifest to `POST event/plugin/pack`. Require a successful binary response; preserve the server filename when available and calculate a SHA-256 checksum.
-6. Run `inspect_plugin_tar.py` with `--expect-page` for every expected page. Confirm `meta.json` matches the requested name/version/scope, every selected code file is declared and present, and `override` includes the expected pages with their roles, menu categories and labels in both language packs. Treat missing expected settings as an incomplete export even if the download succeeded. An empty `override` is valid for API-only or deliberately unregistered HTML packs, not for a requested transfer of registered pages. Reconcile contents and source versions with the resolved dependency inventory, including FAP, UI/access metadata and ENV; list required separate migrations and target prerequisites.
+6. Check each expected page against the actual archive entries. Confirm `meta.json` matches the requested name/version/scope, every selected code file is declared and present, and `override` includes the expected pages with their roles, menu categories and labels in both language packs. Treat missing expected settings as an incomplete export even if the download succeeded. An empty `override` is valid for API-only or deliberately unregistered HTML packs, not for a requested transfer of registered pages. Reconcile contents and source versions with the resolved dependency inventory, including FAP, UI/access metadata and ENV; list required separate migrations and target prerequisites.
 7. Store the tar and checksum in the approved release location. Do not treat the pack as a backup of business data, arbitrary resources, ENV secrets, or complete system config.
 
 ## Import workflow

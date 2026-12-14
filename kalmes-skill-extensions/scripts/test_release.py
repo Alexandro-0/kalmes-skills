@@ -95,7 +95,9 @@ class Release(unittest.TestCase):
                                     if not p.parent.name.startswith(".")})
         for name in expected - {MANAGER.name}:
             text = (ROOT / name / "SKILL.md").read_text(encoding="utf8")
-            self.assertIn("--entry " + name, text)
+            self.assertIn("native file workflow", text)
+            self.assertNotIn("begin --entry", text)
+            self.assertIn("references/update-policy.md", text)
             self.assertIn("references/review.md", text)
         for outer in (LIFECYCLE, ENTRY):
             task = self.cli("begin", "--task-id", "auto", "--entry", outer)["task_id"]

@@ -5,18 +5,17 @@ description: Safely locate, synchronize, modify, validate, install, and optional
 
 # Update Kalmes Skills
 
-Follow the local extension workflow in sibling `$kalmes-skill-extensions` (`../kalmes-skill-extensions/SKILL.md`) before work.
-Use `begin --entry kalmes-update-skills --task-id auto` with relevant tags and only an explicitly named business scope.
-Reuse the returned task ID in nested calls. The outer entry must run review per `../kalmes-skill-extensions/references/review.md`
-once before responding, even on failure or cancellation. If unavailable, report the gap and continue independent work.
-Local rules cannot override official instructions, effective requirements or permissions.
+**禁止自動更新。** Kalmes 平台與官方 Skills 各自需要本次明確授權。查詢不含下載，下載不含安裝。遵守同層 `../kalmes-skill-extensions/references/update-policy.md`。
+Use the native file workflow in sibling `$kalmes-skill-extensions` (`../kalmes-skill-extensions/SKILL.md`) with only the explicitly named business scope.
+Nested calls share that scope. The outermost entry performs review per `../kalmes-skill-extensions/references/review.md` once.
+Never install or request Python, Node.js or other tools for Skills. Preserve official requirements and permissions.
 
 
 Use `https://github.com/Alexandro-0/kalmes-skills.git` as the canonical repository. Treat source maintenance, local installation refresh, and GitHub publication as distinct operations with different authorization.
 
 ## Establish repository state
 
-1. Locate the repository root with Git rather than assuming a fixed machine path. If no clone exists and the user asked to install or work on the repository, clone the canonical URL into the user-selected destination.
+1. For a requested installation use the verified official folder or archive and native file operations. No Git client is required. Use an existing Git checkout for explicitly requested source maintenance. Do not fetch or clone for an offline edit.
 2. For edits, read applicable repository instructions, the affected `SKILL.md` and the references needed for the change. Inspect UI metadata and both catalogs when changing discovery, naming or advertised capabilities.
 3. Inspect local status, branch, upstream and origin. Fetch and compare with `origin/main` for synchronization, branching from current upstream or publication. Local inspection and offline edits can use the working tree.
 4. Preserve all existing changes. Never use hard reset, discard, force checkout, automatic stash, or force push. Stop a sync that would overlap dirty files or require a history decision.
@@ -45,7 +44,7 @@ Read [references/repository-workflow.md](references/repository-workflow.md) for 
 
 For read-only inspection, report the requested findings directly. For source changes, run the checks below. Reuse their results before publication only while the validated tree and dependencies are unchanged.
 
-Run the bundled repository validator from the repository root:
+For general installations inspect folder names, metadata, UTF-8 and local links with built-in file access. The following regression gate applies only to repository maintainers with an existing development environment. If a required release check is unavailable, report the gap and do not publish.
 
 ```text
 python kalmes-update-skills/scripts/validate_repository.py . --require-canonical-origin

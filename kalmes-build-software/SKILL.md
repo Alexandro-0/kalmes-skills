@@ -5,11 +5,10 @@ description: Start here for Kalmes plugin development, including new features, e
 
 # Build Kalmes Software
 
-Follow the local extension workflow in sibling `$kalmes-skill-extensions` (`../kalmes-skill-extensions/SKILL.md`) before work.
-Use `begin --entry kalmes-build-software --task-id auto` with relevant tags and only an explicitly named business scope.
-Reuse the returned task ID in nested calls. The outer entry must run review per `../kalmes-skill-extensions/references/review.md`
-once before responding, even on failure or cancellation. If unavailable, report the gap and continue independent work.
-Local rules cannot override official instructions, effective requirements or permissions.
+**禁止自動更新。** Kalmes 平台與官方 Skills 各自需要本次明確授權。查詢不含下載，下載不含安裝。遵守同層 `../kalmes-skill-extensions/references/update-policy.md`。
+Use the native file workflow in sibling `$kalmes-skill-extensions` (`../kalmes-skill-extensions/SKILL.md`) with only the explicitly named business scope.
+Nested calls share that scope. The outermost entry performs review per `../kalmes-skill-extensions/references/review.md` once.
+Never install or request Python, Node.js or other tools for Skills. Preserve official requirements and permissions.
 
 
 ## Mandatory operation boundary
@@ -32,7 +31,7 @@ Treat a production feature as complete only when its data, behavior, UI, access,
 
 For 「簡單做」「初步弄」「最快的方法」「先做雛形」「快速驗證」 or equivalent everyday wording, determine whether the user wants a basic prototype. When standard collection pages fit, design columns with `$kalmes-manage-fap` and route generation to `$kalmes-develop-code`'s quick-build mode. Do not require the user to know technical terminology, rewrite the standard layout by default, or silently turn a prototype into a full release project. Preserve essential authentication, existing restrictions, backups before overwrite and the canonical hashtag. Report runtime tests and permissions/account separation as verified, pending or out of scope according to evidence. Deliver it as a basis for extension, explicitly pending the user's manual validation; never equate successful generation with production readiness or completed acceptance.
 
-For a small record-keeping request without a redesign or business workflow, consider the standard templates even when the user does not say “simple.” Use the requested behavior to choose the path; wording alone does not require a custom application. In the standard path, plan columns and bilingual labels, then use the shared `quick_feature.py` entrypoint for definition/API/HTML/history creation. Deliver the generated standard interface and its direct location; add no navigation, language controls, menu registration or extra business logic without a request. Missing standard translations belong in the definition's language pack. Do not turn a small form into a larger plugin project merely because the user says “功能”.
+For a small record-keeping request without a redesign or business workflow, consider the standard templates even when the user does not say “simple.” Use the requested behavior to choose the path; wording alone does not require a custom application. In the standard path, plan columns and bilingual labels, then follow the shared quick-build API contract with native authorized requests for definition/API/HTML/history creation. Deliver the generated standard interface and its direct location; add no navigation, language controls, menu registration or extra business logic without a request. Missing standard translations belong in the definition's language pack. Do not turn a small form into a larger plugin project merely because the user says “功能”.
 
 ## Mandatory connection gate
 

@@ -4,11 +4,10 @@ description: Read, create, edit, run, version, and integrate Kalmes Extra Code f
 ---
 # Develop Kalmes Code
 
-Follow the local extension workflow in sibling `$kalmes-skill-extensions` (`../kalmes-skill-extensions/SKILL.md`) before work.
-Use `begin --entry kalmes-develop-code --task-id auto` with relevant tags and only an explicitly named business scope.
-Reuse the returned task ID in nested calls. The outer entry must run review per `../kalmes-skill-extensions/references/review.md`
-once before responding, even on failure or cancellation. If unavailable, report the gap and continue independent work.
-Local rules cannot override official instructions, effective requirements or permissions.
+**禁止自動更新。** Kalmes 平台與官方 Skills 各自需要本次明確授權。查詢不含下載，下載不含安裝。遵守同層 `../kalmes-skill-extensions/references/update-policy.md`。
+Use the native file workflow in sibling `$kalmes-skill-extensions` (`../kalmes-skill-extensions/SKILL.md`) with only the explicitly named business scope.
+Nested calls share that scope. The outermost entry performs review per `../kalmes-skill-extensions/references/review.md` once.
+Never install or request Python, Node.js or other tools for Skills. Preserve official requirements and permissions.
 
 
 ## Development entry
@@ -31,7 +30,7 @@ Creating, uploading, or running Extra Code is remote code execution. Inspect cur
 
 Infer intent from everyday requests such as 「簡單做」「初步弄」「最快的方法」「先做雛形」「快速驗證」 and equivalent English wording; do not require a technical mode name or treat one keyword as sufficient. For a basic collection list/form with create, read, update, remove and optional history, prefer the existing Builder templates over writing all API/HTML source with the model. Preserve requested behavior; use the custom workflow when templates cannot meet it.
 
-Read [references/quick-build.md](references/quick-build.md). For a new standard collection, plan the definition with `$kalmes-manage-fap`, then run [scripts/quick_feature.py](scripts/quick_feature.py) to preview and create the definition plus its standard API/page/history programs in one apply. For an existing collection, use [scripts/quick_build.py](scripts/quick_build.py). Use these installed scripts directly; do not copy/reimplement them per case. They prepare the same language defaults as the FAP configuration UI, verify persisted HTML wrappers and handle the verified browser-session storage difference.
+Read [references/quick-build.md](references/quick-build.md). For a new standard collection, plan the definition with `$kalmes-manage-fap`, then preview the definition and standard API/page/history plan. For an existing collection reuse the current definition. Use authorized native API capabilities under the same safeguards as the reference implementations [quick_feature](scripts/quick_feature.py) and [quick_build](scripts/quick_build.py). Do not require their execution. Preserve language defaults, session handling, backups, dependency checks and exact readback. If any required safeguard is unavailable, stop before mutation and report the unverified step.
 
 For this standard path, the model plans columns and labels; the server templates supply API and HTML. Preserve the template layout, components, breadcrumbs, language control and API behavior. Do not add navigation links, a local language toggle, an AI button override, custom CSS or stricter API business rules unless explicitly requested. Fix missing labels in the collection's `languagePack`, never with page-local fallback dictionaries. Do not add date-string validation that conflicts with the standard widget's timestamp payload. If a standard template fails, preserve evidence and stop for a shared compatibility correction rather than silently inventing a feature-specific replacement. Relationships, workflows/sheets and requested custom behavior retain their existing workflows.
 

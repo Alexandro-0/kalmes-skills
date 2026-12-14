@@ -1,4 +1,6 @@
-# 本機操作契約 v1
+# 舊版維護者參考：本機操作契約 v1
+
+本文件僅用於舊版相容性測試。一般任務遵循[原生管理](operations.md)，不得要求安裝或呼叫以下工具。
 
 在管理 Skill 目錄執行 `python -B -X utf8 scripts/extensions.py ACTION`。所有路徑以目前 OS 帳戶為準。CLI 正常輸出一行 UTF-8 JSON，status=ok、結束碼 0，或 status=error、code、detail、結束碼 1。參數語法錯誤由 argparse 回報，結束碼 2。task_id 原樣回傳，供呼叫端關聯。
 

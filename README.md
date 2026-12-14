@@ -1,5 +1,7 @@
 # Kalmes Skills
 
+[Official Kalmes Skills](https://github.com/Alexandro-0/kalmes-skills) use native file access. No runtime or third-party tool installation is needed. Platform and Skills updates each require an explicit request for that target. See the [update policy](kalmes-skill-extensions/references/update-policy.md).
+
 [English](./README.md) | [繁體中文](./README.zh-TW.md)
 
 A collection of reusable Agent Skills for working with **Kalmes** through AI coding agents such as OpenAI Codex.
@@ -65,7 +67,7 @@ This allows Kalmes-related knowledge to remain:
 
 ## Connection & API
 
-**Compatibility:** `kalmes-agent-activity` and the shared activity integration require **Kalmes 2.1.0 or later**. Automatic local collection currently uses Windows, Python 3.10+ and Git; it does not require Codex or hooks.
+**Compatibility:** `kalmes-agent-activity` and the shared activity integration require **Kalmes 2.1.0 or later**. The separate optional collector uses an existing Windows, Python and Git environment. It is not a prerequisite for Skills.
 
 | Skill                                            | Purpose                                                                                                      |
 | ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |

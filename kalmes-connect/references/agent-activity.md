@@ -20,7 +20,7 @@ Keep Authorization unchanged. Labels grant no access and are not identity proof.
 
 Once the user has enabled collection for a checkout, a standalone worker tracks and syncs file changes even when the agent has no hooks or does not read this skill. Unlabelled changes appear as **workspace observation**, since filesystem changes do not reveal their author. It does not read private agent transcripts.
 
-For accurate task labels, the agent runs the following lifecycle itself; the user does not need to execute commands:
+The following lifecycle is only for existing, configured collectors in source checkouts. Never install or request tools for Skills. If unavailable, keep API attribution and report the observation gap. Respect mandatory project rules before editing:
 
 1. Follow the repository's `AGENTS.md` and inspect `auto-status` using its collector. If enabled, run `auto-start --repo <checkout> --agent <actual-agent> --skill <active-skill> --run-id <task-uuid>` before local edits. Pass `--plugin <resolved-plugin>` when known; pass an empty plugin value when clearing a previous scope. Reuse the returned run ID in API headers.
 2. Repeat `auto-start` with the same run ID when changing skills and before later edit groups to renew the 30-minute attribution lease. A different active task must not be overwritten; use a separate worktree for concurrent agents.
