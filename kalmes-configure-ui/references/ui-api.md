@@ -18,7 +18,7 @@ PATCH base/config/<config_id>?skip_reset_unix=true
 PATCH base/config/<config_id>/embedded/<key>
 ```
 
-Use a Bearer JWT. Current config list responses may contain encrypted `enc_val` intended for the frontend. When operating through a signed-in browser, reuse its supported config path; do not guess decryption material.
+Use a Bearer JWT. Current config list responses may contain encrypted `enc_val` intended for the frontend. Prefer the signed-in UI's supported config path when needed. An API helper may transform an authorized response only after verifying the deployed frontend's actual response-transform contract; keep the response and decoded config in memory. Do not guess decryption material, read browser sessions for secrets, or assume a helper from another deployment works unchanged. If the response cannot be read through a verified path, stop that API operation and use the supported signed-in UI. Never commit response dumps, private config backups or frontend bundles to a skill repository.
 
 ## Branding: system name and logo
 
@@ -159,6 +159,8 @@ Relevant config shape:
 
 Built-in and deployment-specific category keys must be discovered. Preserve all unrelated entries when patching.
 
+For a parent/subcategory menu or a category-only page move, use [menu-hierarchy.md](menu-hierarchy.md). The observed frontend groups a flat extension list using translated titles and dotted keys; this is not a general nested `children` schema or a cross-version guarantee.
+
 ## Embedded pages
 
 ```text
@@ -169,7 +171,11 @@ POST event/batchPostEmbeddedPage
 
 The misspelling `overrdiePage` is part of the contract.
 
-For every embedded page whose `target_url` points to a Kalmes Extra Code HTML preview route, `key16` is mandatory and must use the same fixed 16-character value used by the Extra Code HTML metadata:
+For a category-only move, the verified deployment uses `POST event/batchPostEmbeddedPage` with the current complete page list in the editor's verified request shape. Re-read before writing and reject stale snapshots. In the submitted candidate, change only the selected record's `menu_category` and preserve every other field and record. This endpoint can update server-managed fields such as `updated_at`: allow those readback differences only when their exact fields and update behavior have been confirmed for the deployment. Do not broadly exclude timestamps or unknown fields, or apply this readback exception to pre-write concurrency checks. Do not guess a generic `base/embeddedPageSettings/<id>` write route; it was not available in the observed deployment. See [menu-hierarchy.md](menu-hierarchy.md) for concurrency, verification and rollback.
+
+The following HTML identity and key rules apply to page registration, HTML implementation and explicitly scoped repairs. They do not authorize rewriting a legacy page or connection while changing only its category.
+
+For a new embedded page whose `target_url` points to a Kalmes Extra Code HTML preview route, or a connection being repaired, `key16` is mandatory and must use the same fixed 16-character value used by the Extra Code HTML metadata:
 
 ```text
 aigencodeskalmes
@@ -189,7 +195,7 @@ Typical page body for HTML in the shared directory:
 }
 ```
 
-Mandatory rules for Extra Code HTML embedded pages:
+Mandatory rules when registering or repairing Extra Code HTML embedded pages:
 
 - For versioned-directory HTML, select its actual installed folder with `plugin=<folder>` in the preview target. Use the destination's verified stored-target/prefix convention and preserve other required query parameters. Keep folder selection separate from `name_key` and `override_path`; follow `$kalmes-transfer-plugin` -> `references/deployment-routing.md` for both modes and HTML-to-API propagation. Read back the target after import or update because rebuilding a URL can drop the selector.
 
@@ -197,11 +203,11 @@ Mandatory rules for Extra Code HTML embedded pages:
 - Read back the code filename, `name_key`, `override_path`, preview target and both language-pack keys after registration. The filename with only the final `.py` removed, `name_key`, final `override_path` segment, preview module name and both language-pack keys must match exactly, including case.
 - Set `override_path` to `/<name_key>` or `<verified deployment prefix>/<name_key>`; only the deployment prefix may differ. For `boshiQualityMonitorPage.py` under `/kalmes`, use `/kalmes/boshiQualityMonitorPage`, never `/kalmes/boshi-quality-monitor`. Menu category and display text may differ. When repairing an existing route, update the original page record and migrate affected menu links/references within the authorized scope. The current plugin importer rebuilds `override_path` from the destination prefix plus `name_key`, and rebuilds `target_url` for newly inserted pages. Inventory legacy routes before transfer and verify the destination prefix, exact filename stem and navigation afterward.
 
-- Always send `"key16": "aigencodeskalmes"` when creating or updating the embedded-page record.
+- Send `"key16": "aigencodeskalmes"` when creating the embedded-page record or implementing/repairing its HTML connection.
 - Never treat `key16` as optional for a Kalmes Extra Code HTML target.
 - Never send `null`, an empty string, `OPTIONAL_HTML_SHARED_SECRET`, or a random/generated value.
 - `key16` must match the corresponding Extra Code HTML `random_secrete`, which is also fixed to `aigencodeskalmes`.
-- If the existing page has a missing or different `key16`, normalize it to `aigencodeskalmes` during the requested update.
+- For a legacy connection repair, coordinate the embedded-page value and corresponding HTML metadata together. For a category-only move, preserve the existing pair unchanged, even if it differs from the convention.
 - Do not expose `key16` in reports or user-facing HTML content.
 
 Determine whether `roles` is an allow-list for the target deployment and test both access outcomes.
