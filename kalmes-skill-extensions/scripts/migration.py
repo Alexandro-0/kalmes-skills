@@ -63,7 +63,7 @@ def migrate(args, base=None):
     files = snapshot(base) if moving else unpack(args.input, "backup")
     require(not any(p.split("/")[0] in OMIT or p in OMIT for p in files), "FORMAT", "backup")
     if args.action == "verify":
-        with tempfile.TemporaryDirectory() as tmp:
+        with tempfile.TemporaryDirectory(dir=Path(tempfile.gettempdir()).resolve()) as tmp:
             return inspect_copy(Path(tmp), files)
     require(args.destination and Path(args.destination).is_absolute(), "ROOT", "destination")
     root = Path(args.destination).resolve()

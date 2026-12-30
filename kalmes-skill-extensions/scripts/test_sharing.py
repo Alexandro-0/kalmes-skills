@@ -142,6 +142,20 @@ class Sharing(unittest.TestCase):
         self.cli("export", "--package", "alice.report", error="PRIVATE")
         self.cli("backup", error="PRIVATE")
 
+    def test_T12_verify_with_linked_temp_parent(self):
+        backup = self.cli("backup")
+        parent = self.home / "temp"
+        parent.mkdir()
+        alias = self.home / "temp-link"
+        try:
+            alias.symlink_to(parent, target_is_directory=True)
+        except (OSError, NotImplementedError) as error:
+            self.skipTest(f"Directory symlinks unavailable: {error}")
+        self.env["TMPDIR"] = str(alias)
+        report = self.cli("verify", "--input", backup["archive"])
+        self.assertEqual(report["sha256"], backup["sha256"])
+        self.assertEqual(list(parent.iterdir()), [])
+
     def test_T12_recover(self):
         package = self.share()
         self.account("bob")
